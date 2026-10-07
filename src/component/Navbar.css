@@ -19,4 +19,10 @@
 }
 
 .list {
-    @apply p-4 text-[#2B1D1A] text-[20px] mt-1.5 font-serif font-normal hover:text-[#A64B42]}
+    @apply p-4 text-[#2B1D1A] text-[20px] mt-1.5 font-serif font-normal
+           relative cursor-pointer
+           hover:text-[#A64B42]
+           after:content-[''] after:absolute after:left-4 after:right-4 after:bottom-4
+           after:h-px after:bg-[#A64B42] after:w-0
+           hover:after:w-[calc(100%-2rem)] after:transition-all after:duration-500;
+}

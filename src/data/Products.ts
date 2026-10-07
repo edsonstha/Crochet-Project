@@ -1,0 +1,92 @@
+export type Product = {
+  id: string;
+  name: string;
+  price: string;
+  category: string;
+  src?: string;
+  description: string;
+};
+
+export const products: Product[] = 
+[
+  {
+    "id": "1",
+    "name": "Crochet Bunny Toy",
+    "price": "1000",
+    "category": "Toys",
+    "src": "product1.png",
+    "description": "Adorable handmade crochet bunny with soft cotton yarn. Perfect for babies and toddlers — gentle, safe, and huggable."
+  },
+  {
+    "id": "2",
+    "name": "Crochet Tote Bag",
+    "price": "1500",
+    "category": "Bags",
+    "src": "product2.png",
+    "description": "Stylish eco-friendly tote bag hand-crocheted with durable cotton yarn. Spacious, lightweight, and perfect for everyday use."
+  },
+  {
+    "id": "3",
+    "name": "Crochet Doll",
+    "price": "1800",
+    "category": "Dolls",
+    "src": "product3.png",
+    "description": "Handcrafted amigurumi doll with detailed stitching and cute outfit. A timeless keepsake gift for little ones."
+  },
+  {
+    "id": "4",
+    "name": "Baby Rattle",
+    "price": "500",
+    "category": "Rattles",
+    "src": "product4.png",
+    "description": "Soft crochet rattle with a gentle wooden ring inside. Safe for tiny hands and soothing for teething babies."
+  },
+  {
+    "id": "5",
+    "name": "Crochet Teether",
+    "price": "450",
+    "category": "Teethers",
+    "src": "product5.png",
+    "description": "Natural wooden teether wrapped in soft crochet yarn. Gentle on gums and easy for babies to grip."
+  },
+  {
+    "id": "6",
+    "name": "Crochet Baby Blanket",
+    "price": "2500",
+    "category": "Clothing",
+    "src": "product6.png",
+    "description": "Cozy hand-crocheted blanket made with premium baby-safe yarn. Warm, breathable, and perfect for naps."
+  },
+  {
+    "id": "7",
+    "name": "Crochet Sweater",
+    "price": "2200",
+    "category": "Clothing",
+    "src": "product7.png",
+    "description": "Handmade crochet sweater with a soft, breathable weave. Stylish, warm, and perfect for chilly days."
+  },
+  {
+    "id": "8",
+    "name": "Crochet Flower Keychain",
+    "price": "250",
+    "category": "Accessories",
+    "src": "product8.png",
+    "description": "Cute mini crochet flower keychain — a tiny handmade charm to brighten your keys or bag."
+  },
+  {
+    "id": "9",
+    "name": "Crochet Elephant Toy",
+    "price": "1200",
+    "category": "Toys",
+    "src": "product9.png",
+    "description": "Sweet amigurumi elephant with floppy ears and soft yarn. A comforting cuddle buddy for babies."
+  },
+  {
+    "id": "10",
+    "name": "Crochet Shoulder Bag",
+    "price": "1700",
+    "category": "Bags",
+    "src": "product10.png",
+    "description": "Trendy hand-crocheted shoulder bag with a sturdy strap and roomy interior. A stylish everyday accessory."
+  }
+]
