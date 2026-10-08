@@ -1,8 +1,8 @@
 import { Navbar } from "./Navbar";
 import { products } from "../data/Products";
 import { Footer } from "../Page/Footer";
-import "./Home.css";
 import { ProductCard } from "./ProductCard";
+import "./css/Home.css";
 
 export function Home() {
   return (
