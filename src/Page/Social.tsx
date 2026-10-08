@@ -2,11 +2,11 @@ import { Navbar } from "../component/Navbar";
 import { Footer } from "./Footer";
 
 const socials = [
-  { name: "Instagram", handle: "@cozyknots", href: "#", emoji: "📸" },
-  { name: "Facebook", handle: "Cozy Knots", href: "#", emoji: "👍" },
-  { name: "TikTok", handle: "@cozyknots", href: "https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc", emoji: "🎵" },
+  { name: "Instagram", handle: "@shresthacrochet", href: "#", emoji: "📸" },
+  { name: "Facebook", handle: "shresthacrochet", href: "#", emoji: "👍" },
+  { name: "TikTok", handle: "@shresthacrochet", href: "https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc", emoji: "🎵" },
   { name: "WhatsApp", handle: "+977 9843114156", href: "#", emoji: "💬" },
-  { name: "Email", handle: "cozyknots@gmail.com", href: "#", emoji: "✉️" },
+  { name: "Email", handle: "shresthacrochet@gmail.com", href: "#", emoji: "✉️" },
   // { name: "Pinterest", handle: "@cozyknots", href: "#", emoji: "📌" },
 ];
 

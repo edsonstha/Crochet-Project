@@ -1,4 +1,3 @@
-
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { products } from "../data/Products";
 import { Navbar } from "../component/Navbar";
@@ -81,7 +80,6 @@ Please let me know if this product is available. Thank you! 😊`;
 
       <section className="pt-10 md:pt-10 pb-20 md:pb-28 px-5 sm:px-8">
         <div className="max-w-6xl mx-auto">
-
           <button
             onClick={() => navigate(-1)}
             className="group flex items-center gap-2 mb-8
@@ -100,7 +98,6 @@ Please let me know if this product is available. Thank you! 😊`;
             >
               ←
             </span>
-
             Back
           </button>
           <div
@@ -112,7 +109,6 @@ Please let me know if this product is available. Thank you! 😊`;
             border border-[#E6DED2]
             shadow-[0_15px_50px_rgba(67,45,35,0.08)]"
           >
-
             <div>
               <div
                 className="relative overflow-hidden rounded-2xl
@@ -237,7 +233,6 @@ Please let me know if this product is available. Thank you! 😊`;
             </div>
 
             <div className="flex flex-col justify-center">
-
               <div className="flex items-center gap-3">
                 <span className="h-px w-8 bg-[#A64B42]" />
 
@@ -439,4 +434,3 @@ Please let me know if this product is available. Thank you! 😊`;
     </div>
   );
 }
-

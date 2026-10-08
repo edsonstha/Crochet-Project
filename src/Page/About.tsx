@@ -30,7 +30,7 @@ export function About() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-40 pb-16 px-6 text-center">
+      <section className="pt-10 pb-16 px-6 text-center">
         <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs uppercase mb-3">
           ✦ Our Story ✦
         </p>
