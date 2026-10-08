@@ -20,7 +20,7 @@ export function Navbar() {
           <a href="/#home">
             <li className="list">Home</li>
           </a>
-          <a href="/#products">
+          <a href="/products">
             <li className="list">Product </li>
           </a>
           <a href="/About">

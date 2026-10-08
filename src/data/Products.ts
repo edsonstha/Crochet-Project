@@ -15,8 +15,8 @@ export const products: Product[] = [
     name: "Crochet Bunny Toy",
     price: "1000",
     category: "Toys",
-    src: "items/product1.png",
-    sec: "items/product2.png",
+    src: "/items/product1.png",
+    sec: "/items/product2.png",
     description: "Adorable handmade crochet bunny with soft cotton yarn. Perfect for babies and toddlers — gentle, safe, and huggable.",
     available: true
   },
@@ -25,8 +25,8 @@ export const products: Product[] = [
     name: "Crochet Tote Bag",
     price: "1500",
     category: "Bags",
-    src: "items/product2.png",
-    sec: "items/product2.png",
+    src: "/items/product2.png",
+    sec: "/items/product2.png",
     description: "Stylish eco-friendly tote bag hand-crocheted with durable cotton yarn. Spacious, lightweight, and perfect for everyday use.",
     available: false
   },
@@ -35,7 +35,7 @@ export const products: Product[] = [
     name: "Crochet Doll",
     price: "1800",
     category: "Dolls",
-    src: "items/product3.png",
+    src: "/items/product3.png",
     sec: "",
     description: "Handcrafted amigurumi doll with detailed stitching and cute outfit. A timeless keepsake gift for little ones.",
     available: true
@@ -45,7 +45,7 @@ export const products: Product[] = [
     name: "Baby Rattle",
     price: "500",
     category: "Rattles",
-    src: "items/product4.png",
+    src: "/items/product4.png",
     sec: "",
     description: "Soft crochet rattle with a gentle wooden ring inside. Safe for tiny hands and soothing for teething babies.",
     available: false
@@ -55,7 +55,7 @@ export const products: Product[] = [
     name: "Crochet Teether",
     price: "450",
     category: "Teethers",
-    src: "items/product5.png",
+    src: "/items/product5.png",
     sec: "",
     description: "Natural wooden teether wrapped in soft crochet yarn. Gentle on gums and easy for babies to grip.",
     available: true
@@ -65,7 +65,7 @@ export const products: Product[] = [
     name: "Crochet Baby Blanket",
     price: "2500",
     category: "Clothing",
-    src: "items/product6.png",
+    src: "/items/product6.png",
     sec: "",
     description: "Cozy hand-crocheted blanket made with premium baby-safe yarn. Warm, breathable, and perfect for naps.",
     available: true
@@ -75,7 +75,7 @@ export const products: Product[] = [
     name: "Crochet Sweater",
     price: "2200",
     category: "Clothing",
-    src: "items/product7.png",
+    src: "/items/product7.png",
     sec: "",
     description: "Handmade crochet sweater with a soft, breathable weave. Stylish, warm, and perfect for chilly days.",
     available: false
@@ -85,7 +85,7 @@ export const products: Product[] = [
     name: "Crochet Flower Keychain",
     price: "250",
     category: "Accessories",
-    src: "items/product8.png",
+    src: "/items/product8.png",
     sec: "",
     description: "Cute mini crochet flower keychain — a tiny handmade charm to brighten your keys or bag.",
     available: true
@@ -95,7 +95,7 @@ export const products: Product[] = [
     name: "Crochet Elephant Toy",
     price: "1200",
     category: "Toys",
-    src: "items/product9.png",
+    src: "/items/product9.png",
     sec: "",
     description: "Sweet amigurumi elephant with floppy ears and soft yarn. A comforting cuddle buddy for babies.",
     available: false
@@ -105,7 +105,7 @@ export const products: Product[] = [
     name: "Crochet Shoulder Bag",
     price: "1700",
     category: "Bags",
-    src: "items/product10.png",
+    src: "/items/product10.png",
     sec: "",
     description: "Trendy hand-crocheted shoulder bag with a sturdy strap and roomy interior. A stylish everyday accessory.",
     available: true

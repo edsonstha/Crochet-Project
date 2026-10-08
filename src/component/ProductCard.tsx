@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: Product }) {
       className="rounded-xl p-2 bg-card cursor-pointer shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 block"
     >
       <img
-        src={`/${product.src}`}
+        src={`${product.src}`}
         alt={product.name}
         className="m-4 rounded-xl w-[calc(100%-2rem)] h-70 object-cover"
         onError={(e) => {

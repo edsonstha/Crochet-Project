@@ -73,7 +73,7 @@ export default function ProductDetails() {
           <div>
             <div className="relative overflow-hidden rounded-xl">
               <img
-                src={`/${images[activeIndex]}`}
+                src={`${images[activeIndex]}`}
                 alt={product.name}
                 className="w-full h-96 object-cover transition-transform duration-500 hover:scale-125 cursor-zoom-in"
               />
@@ -118,7 +118,7 @@ export default function ProductDetails() {
               {images.map((img, i) => (
                 <img
                   key={img}
-                  src={`/${img}`}
+                  src={`${img}`}
                   alt=""
                   onClick={() => setActiveIndex(i)}
                   className={`rounded-xl cursor-pointer w-[100px] h-[100px] object-cover border-2 transition-all ${
