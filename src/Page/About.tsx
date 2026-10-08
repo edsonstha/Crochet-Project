@@ -30,12 +30,12 @@ export function About() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-10 pb-16 px-6 text-center">
+      <section className="pt-13 pb-16 px-6 text-center">
         <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs uppercase mb-3">
           ✦ Our Story ✦
         </p>
         <h1 className="font-lora text-4xl md:text-5xl font-black text-text leading-tight">
-          About Cozy Knots
+          About Shrestha Crochet
         </h1>
         <p className="font-quicksand text-text-muted mt-4 max-w-2xl mx-auto">
           A small handmade studio by Shrestha — where every stitch carries a
@@ -47,7 +47,7 @@ export function About() {
       <section className="pb-20 px-6">
         <div className="max-w-3xl mx-auto bg-card rounded-2xl p-8 md:p-12 shadow-md">
           <p className="font-quicksand text-text-muted leading-relaxed mb-4">
-            Cozy Knots started with a simple hook, a ball of soft cotton yarn,
+            Shrestha Crochet started with a simple hook, a ball of soft cotton yarn,
             and a love for making things with my own hands. What began as a
             quiet hobby slowly turned into a little studio full of bunnies,
             dolls, bags, and baby rattles.
