@@ -120,5 +120,16 @@ export const products: Product[] = [
     description: "Trendy hand-crocheted shoulder bag with a sturdy strap and roomy interior. A stylish everyday accessory.",
     available: true,
     keyword: ["shoulder", "bag", "strap", "roomy", "trendy", "everyday", "accessory"]
+  }, 
+  {
+    id: "11",
+    name: "Crochet Elephant Toy",
+    price: "1200",
+    category: "Toys",
+    src: "/items/product4.png",
+    sec: "",
+    description: "Sweet amigurumi elephant with floppy ears and soft yarn. A comforting cuddle buddy for babies.",
+    available: false,
+    keyword: ["elephant", "toy", "animal", "amigurumi", "baby", "cuddle", "soft"]
   }
 ];
