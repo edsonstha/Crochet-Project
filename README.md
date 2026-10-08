@@ -1,32 +1,61 @@
-# React + TypeScript + Vite
+# 🧶 Cozy Knots — Handmade Crochet Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, responsive web store for a handmade crochet business. Built with
+**React + TypeScript + Vite + Tailwind CSS**, featuring a product catalog,
+product detail pages with image galleries, WhatsApp checkout, and an
+about/social presence.
 
-Currently, two official plugins are available:
+> Handmade with love by Shrestha — one stitch at a time.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🏠 **Home page** with hero, featured products, trust badges, and CTA
+- 🛍️ **Products page** with responsive grid of all items
+- 🔍 **Product detail page** with:
+  - Image carousel (prev/next arrows + dot indicators + thumbnails)
+  - Zoom on hover
+  - Stock status badges (In Stock / Out of Stock)
+  - Related product navigation
+- 💬 **WhatsApp checkout** — "Order Now" pre-fills a message with product
+  name, price, image URL, and product link
+- 📖 **About page** with the brand story and values
+- 🔗 **Social page** linking Instagram, Facebook, TikTok, WhatsApp, Email
+- 📱 **Fully responsive** — mobile, tablet, desktop
+- 🎨 **Custom warm palette** — cream beige, terracotta, deep brown
+- 🔤 **Custom typography** — Lora, Quicksand, Nunito, Recoleta
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 🛠️ Tech Stack
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+| Layer       | Tool              |
+| ----------- | ----------------- |
+| Framework   | React 19          |
+| Language    | TypeScript        |
+| Build tool  | Vite              |
+| Styling     | Tailwind CSS v4   |
+| Routing     | React Router v7   |
+| Icons       | Emoji + inline SVG|
+| Linting     | Oxlint            |
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ installed
+- npm or pnpm
+
+### Installation
+
+```bash
+# Clone the repo
+git clone <your-repo-url>
+cd crochet
+
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
