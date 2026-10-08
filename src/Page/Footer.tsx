@@ -63,7 +63,7 @@ export function Footer() {
               <a href="#" className="hover:text-accent transition-colors">
                 Facebook
               </a>
-              <a href="#" className="hover:text-accent transition-colors">
+              <a href="https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc" className="hover:text-accent transition-colors">
                 TikTok
               </a>
             </li>

@@ -9,6 +9,7 @@ export default function ProductDetails() {
   const product = products.find((p) => p.id === id);
 
   const [activeIndex, setActiveIndex] = useState(0);
+
   useEffect(() => {
     setActiveIndex(0);
   }, [product?.id]);
@@ -27,12 +28,22 @@ export default function ProductDetails() {
     );
   }
 
-  const phone = "9843114156";
+  // Absolute image path for WhatsApp preview
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const rawImagePath = product.src ?? "";
+  const cleanImagePath = rawImagePath.startsWith("/")
+    ? rawImagePath
+    : `/${rawImagePath}`;
+  const fullImageUrl = `${origin}${cleanImagePath}`;
+
+  const phone = "9779843114156";
   const orderMessage = `Hello! I would like to place an order:
 
 *Product:* ${product.name}
-*Price:* ${product.price}
-*Image:* ${product.src}`;
+*Price:* Rs. ${product.price}
+*Category:* ${product.category}
+
+*Product Image:* ${fullImageUrl}`;
 
   const encodedMsg = encodeURIComponent(orderMessage);
   const whatsappUrl = `https://wa.me/${phone}?text=${encodedMsg}`;
@@ -43,7 +54,8 @@ export default function ProductDetails() {
 
   const prev = () =>
     setActiveIndex((i) => (i - 1 + images.length) % images.length);
-  const next = () => setActiveIndex((i) => (i + 1) % images.length);
+  const next = () =>
+    setActiveIndex((i) => (i + 1) % images.length);
 
   return (
     <div>
@@ -59,7 +71,6 @@ export default function ProductDetails() {
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 rounded-2xl p-8">
           {/* Image column */}
           <div>
-            {/* Main image with prev/next arrows */}
             <div className="relative overflow-hidden rounded-xl">
               <img
                 src={`/${images[activeIndex]}`}
@@ -70,8 +81,7 @@ export default function ProductDetails() {
               {/* Prev arrow */}
               <button
                 onClick={prev}
-                className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-[#A64B42] font-bold text-2xl w-10 h-10 rounded-full shadow-md cursor-pointer flex items-center justify-center transition-all
-                pb-1"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-[#A64B42] font-bold text-2xl w-10 h-10 rounded-full shadow-md cursor-pointer flex items-center justify-center transition-all pb-1"
                 aria-label="Previous image"
               >
                 ‹
@@ -80,15 +90,14 @@ export default function ProductDetails() {
               {/* Next arrow */}
               <button
                 onClick={next}
-                className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-[#A64B42] font-bold text-2xl w-10 h-10 rounded-full shadow-md cursor-pointer flex items-center justify-center transition-all
-                pb-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-[#A64B42] font-bold text-2xl w-10 h-10 rounded-full shadow-md cursor-pointer flex items-center justify-center transition-all pb-1"
                 aria-label="Next image"
               >
                 ›
               </button>
 
-              {/* Dots indicator */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+              {/* Dots */}
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
                 {images.map((_, i) => (
                   <button
                     key={i}
@@ -124,23 +133,67 @@ export default function ProductDetails() {
 
           {/* Details column */}
           <div className="flex flex-col justify-center">
-            <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-sm uppercase">
-              {product.category}
+            {/* Category */}
+            <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs uppercase">
+              ✦ {product.category} ✦
             </p>
-            <h1 className="font-lora text-3xl font-black text-[#2B1D1A] mt-2">
+
+            {/* Name */}
+            <h1 className="font-lora text-3xl md:text-4xl font-black text-[#2B1D1A] mt-2 leading-tight">
               {product.name}
             </h1>
-            <p className="font-nunito text-2xl font-bold text-[#A64B42] mt-4">
-              Rs. {product.price}
-            </p>
-            <p className="font-quicksand text-[#2B1D1A]/70 mt-4">
+
+            {/* Price + stock badge */}
+            <div className="flex items-center gap-4 mt-4 flex-wrap">
+              <p className="font-nunito text-3xl font-bold text-[#A64B42]">
+                Rs. {product.price}
+              </p>
+              {product.available ? (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                  In Stock
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 border border-red-200">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                  Out of Stock
+                </span>
+              )}
+            </div>
+
+            {/* Divider */}
+            <div className="mt-6 border-t border-[#D4C7A9]"></div>
+
+            {/* Description */}
+            <p className="font-quicksand text-[#2B1D1A]/70 mt-6 leading-relaxed">
               {product.description}
             </p>
-           <a href={whatsappUrl}>
-            <button className="mt-8 px-8 py-3 bg-[#A64B42] text-white text-xl font-bold rounded-xl hover:bg-[#8B3D35] hover:scale-105 transition-all duration-300 shadow-2xl cursor-pointer w-fit">
-              Order Now
-            </button>
-            </a> 
+
+            {/* Trust lines */}
+            <div className="mt-6 space-y-1.5">
+              <p className="font-quicksand text-sm text-[#6E5C50]">
+                🧶 Handmade with love by Shrestha Crochet
+              </p>
+              <p className="font-quicksand text-sm text-[#6E5C50]">
+                ✦ Made to order — ships in 3–5 days
+              </p>
+            </div>
+
+            {/* CTA */}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`mt-8 px-8 py-3 text-white text-lg font-bold rounded-xl shadow-xl
+                transition-all duration-300 w-fit inline-flex items-center gap-2
+                ${
+                  product.available
+                    ? "bg-[#A64B42] hover:bg-[#8B3D35] hover:scale-105 cursor-pointer"
+                    : "bg-gray-400 cursor-not-allowed opacity-70 pointer-events-none"
+                }`}
+            >
+              {product.available ? "Order Now →" : "Out of Stock"}
+            </a>
           </div>
         </div>
       </section>

@@ -4,10 +4,10 @@ import { Footer } from "./Footer";
 const socials = [
   { name: "Instagram", handle: "@cozyknots", href: "#", emoji: "📸" },
   { name: "Facebook", handle: "Cozy Knots", href: "#", emoji: "👍" },
-  { name: "TikTok", handle: "@cozyknots", href: "#", emoji: "🎵" },
-  { name: "WhatsApp", handle: "+977 98XXXXXXXX", href: "#", emoji: "💬" },
+  { name: "TikTok", handle: "@cozyknots", href: "https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc", emoji: "🎵" },
+  { name: "WhatsApp", handle: "+977 9843114156", href: "#", emoji: "💬" },
   { name: "Email", handle: "cozyknots@gmail.com", href: "#", emoji: "✉️" },
-  { name: "Pinterest", handle: "@cozyknots", href: "#", emoji: "📌" },
+  // { name: "Pinterest", handle: "@cozyknots", href: "#", emoji: "📌" },
 ];
 
 export function Social() {
