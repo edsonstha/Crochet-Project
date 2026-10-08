@@ -140,7 +140,7 @@ Please let me know if this product is available. Thank you! 😊`;
                     src={getImagePath(img)}
                     alt={`${product.name} ${i + 1}`}
                     onClick={() => setActiveIndex(i)}
-                    className={`rounded-xl cursor-pointer w-[100px] h-[100px] object-cover border-2 transition-all ${
+                    className={`rounded-xl cursor-pointer w-25 h-25 object-cover border-2 transition-all ${
                       activeIndex === i
                         ? "border-[#A64B42] scale-105"
                         : "border-transparent hover:border-[#A64B42]/50"
