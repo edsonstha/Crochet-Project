@@ -4,3 +4,20 @@ html{
     scroll-behavior: scroll-smooth;
     background-color:#E8DFC9;
 }
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #E8DFC9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}

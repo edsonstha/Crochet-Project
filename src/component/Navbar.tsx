@@ -12,17 +12,17 @@ export function Navbar() {
   }, []);
   return (
     <div
-      className={`flex sticky top-0 justify-between z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 flex w-full flex-col gap-2 px-3 py-2 transition-all duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 lg:px-8 ${
         scrolled ? "bg-[#ece8e1] shadow-md" : "bg-transparent"
       }`}
     >
-      <Link to="/#home">
-        <div className="flex items-center pl-8 ml-2 pt-1 cursor-pointer group">
+      <Link to="/#home" className="min-w-0 shrink-0">
+        <div className="flex min-w-0 items-center cursor-pointer group">
           <img
             src="/logo.png"
             alt="Shrestha Crochet logo"
             className="
-      w-14 h-14
+      w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14
       object-contain
       transition-transform duration-300
       group-hover:scale-105
@@ -33,7 +33,7 @@ export function Navbar() {
             <p
               className="
         font-lora
-        text-[22px]
+        text-[18px] sm:text-[20px] lg:text-[22px]
         font-medium
         italic
         tracking-wide
@@ -48,9 +48,9 @@ export function Navbar() {
             <p
               className="
         font-quicksand
-        text-[9px]
+        text-[8px] sm:text-[9px]
         font-bold
-        tracking-[0.38em]
+        tracking-[0.28em] sm:tracking-[0.38em]
         text-[#A64B42]
         mt-1
         ml-0.5
@@ -61,8 +61,8 @@ export function Navbar() {
           </div>
         </div>
       </Link>
-      <div className="mr-15">
-        <ul className="flex">
+      <div className="w-full sm:w-auto">
+        <ul className="flex w-full flex-wrap items-center justify-center gap-1 sm:justify-end sm:gap-0">
           <Link to="/#home">
             <li className="list">Home</li>
           </Link>

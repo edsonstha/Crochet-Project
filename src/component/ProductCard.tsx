@@ -7,27 +7,27 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       to={`/product/${product.id}`}
-      className="group rounded-xl p-3 bg-card border border-[#D4C7A9] cursor-pointer shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 block"
+      className="group block h-full min-w-0 rounded-xl border border-[#D4C7A9] bg-card p-3 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
     >
       {/* Image wrapper */}
     <div className="relative">
   <img
     src={product.src}
     alt={product.name}
-    className="m-4 rounded-xl w-[calc(100%-2rem)] h-70 object-cover transition-transform duration-500 group-hover:scale-101"
+    className="aspect-[4/3] w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-101 sm:aspect-[5/4]"
     onError={(e) => {
       (e.currentTarget as HTMLImageElement).style.display = "none";
     }}
   />
 
   {/* Category pill */}
-  <span className="absolute top-7 left-7 bg-white/90 backdrop-blur-sm text-[#A64B42] text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+  <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#A64B42] shadow-sm backdrop-blur-sm">
     {product.category}
   </span>
 
   {/* Sold Out overlay */}
   {soldOut && (
-    <div className="absolute top-0 h-70 inset-4 bg-black/45 flex items-center justify-center rounded-xl">
+    <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/45">
       <span className="text-white font-lora font-bold text-lg tracking-wide">
         Sold Out
       </span>
@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: Product }) {
 </div>
 
       <div className="px-1 pt-4 pb-1">
-        <h3 className="font-lora text-lg font-black text-[#2B1D1A]">
+        <h3 className="break-words font-lora text-lg font-black text-[#2B1D1A]">
           {product.name}
         </h3>
         <p className="font-quicksand text-sm text-[#2B1D1A]/60 mt-1 line-clamp-2">

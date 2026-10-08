@@ -78,7 +78,7 @@ Please let me know if this product is available. Thank you! 😊`;
     <div className="min-h-screen text-[#2B1D1A]">
       <Navbar />
 
-      <section className="pt-10 md:pt-10 pb-20 md:pb-28 px-5 sm:px-8">
+      <section className="px-4 pt-8 pb-16 sm:px-6 md:pt-10 md:pb-24 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <button
             onClick={() => navigate(-1)}
@@ -102,10 +102,10 @@ Please let me know if this product is available. Thank you! 😊`;
           </button>
           <div
             className="grid grid-cols-1 lg:grid-cols-2
-            gap-10 lg:gap-16
+            gap-8 lg:gap-16
             bg-[#d3cbbd]
-            rounded-3xl
-            p-5 sm:p-7 lg:p-10
+            rounded-2xl sm:rounded-3xl
+            p-3 sm:p-7 lg:p-10
             border border-[#E6DED2]
             shadow-[0_15px_50px_rgba(67,45,35,0.08)]"
           >
@@ -118,7 +118,7 @@ Please let me know if this product is available. Thank you! 😊`;
                 <img
                   src={getImagePath(images[activeIndex])}
                   alt={product.name}
-                  className="w-full h-[360px] sm:h-[450px]
+                  className="w-full h-[280px] min-[390px]:h-[320px] sm:h-[450px]
                   lg:h-[500px]
                   object-cover
                   transition-transform duration-700
@@ -139,9 +139,9 @@ Please let me know if this product is available. Thank you! 😊`;
                 {images.length > 1 && (
                   <button
                     onClick={prev}
-                    className="absolute left-4 top-1/2
+                    className="absolute left-2 sm:left-4 top-1/2
                     -translate-y-1/2
-                    w-11 h-11
+                    w-10 h-10 sm:w-11 sm:h-11
                     rounded-full
                     bg-white/90
                     backdrop-blur-sm
@@ -162,9 +162,9 @@ Please let me know if this product is available. Thank you! 😊`;
                 {images.length > 1 && (
                   <button
                     onClick={next}
-                    className="absolute right-4 top-1/2
+                    className="absolute right-2 sm:right-4 top-1/2
                     -translate-y-1/2
-                    w-11 h-11
+                    w-10 h-10 sm:w-11 sm:h-11
                     rounded-full
                     bg-white/90
                     backdrop-blur-sm
@@ -224,7 +224,7 @@ Please let me know if this product is available. Thank you! 😊`;
                       <img
                         src={getImagePath(img)}
                         alt={`${product.name} ${i + 1}`}
-                        className="w-20 h-20 object-cover"
+                        className="h-16 w-16 object-cover sm:h-20 sm:w-20"
                       />
                     </button>
                   ))}
@@ -250,7 +250,7 @@ Please let me know if this product is available. Thank you! 😊`;
 
               <h1
                 className="font-lora
-                text-3xl sm:text-4xl lg:text-5xl
+                text-2xl sm:text-4xl lg:text-5xl
                 font-black
                 text-[#2B1D1A]
                 mt-4
@@ -262,7 +262,7 @@ Please let me know if this product is available. Thank you! 😊`;
               <div className="flex items-center gap-4 mt-6 flex-wrap">
                 <p
                   className="font-nunito
-                  text-3xl
+                  text-2xl sm:text-3xl
                   font-extrabold
                   text-[#A64B42]"
                 >
@@ -328,7 +328,7 @@ Please let me know if this product is available. Thank you! 😊`;
                 bg-[#FAF7F2]
                 border border-[#E6DED2]
                 rounded-2xl
-                p-5
+                p-4 sm:p-5
                 space-y-3"
               >
                 <div className="flex items-center gap-3">
@@ -429,6 +429,11 @@ Please let me know if this product is available. Thank you! 😊`;
           </div>
         </div>
       </section>
+      <section>
+        <p>For related Product</p>
+        {product.category}
+      </section>
+
 
       <Footer />
     </div>

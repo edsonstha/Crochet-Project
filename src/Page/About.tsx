@@ -30,11 +30,11 @@ export function About() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-13 pb-16 px-6 text-center">
-        <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs uppercase mb-3">
+      <section className="px-5 pt-10 pb-12 text-center sm:px-6 sm:pt-13 sm:pb-16">
+        <p className="font-quicksand text-[#A64B42] tracking-[0.2em] sm:tracking-[0.35em] text-xs uppercase mb-3">
           ✦ Our Story ✦
         </p>
-        <h1 className="font-lora text-4xl md:text-5xl font-black text-text leading-tight">
+        <h1 className="font-lora text-3xl md:text-5xl font-black text-text leading-tight">
           About Shrestha Crochet
         </h1>
         <p className="font-quicksand text-text-muted mt-4 max-w-2xl mx-auto">
@@ -44,8 +44,8 @@ export function About() {
       </section>
 
       {/* Story */}
-      <section className="pb-20 px-6">
-        <div className="max-w-3xl mx-auto bg-card rounded-2xl p-8 md:p-12 shadow-md">
+      <section className="px-5 pb-16 sm:px-6 sm:pb-20">
+        <div className="max-w-3xl mx-auto bg-card rounded-2xl p-5 sm:p-8 md:p-12 shadow-md">
           <p className="font-quicksand text-text-muted leading-relaxed mb-4">
             Shrestha Crochet started with a simple hook, a ball of soft cotton yarn,
             and a love for making things with my own hands. What began as a
@@ -70,8 +70,8 @@ export function About() {
       </section>
 
       {/* Values */}
-      <section className="pb-20 px-6 bg-linear-to-b from-body to-surface-alt py-20">
-        <h2 className="text-center font-lora text-3xl font-black text-text mb-12">
+      <section className="bg-linear-to-b from-body to-surface-alt px-5 py-16 sm:px-6 sm:py-20">
+        <h2 className="text-center font-lora text-2xl sm:text-3xl font-black text-text mb-10 sm:mb-12">
           What Makes Us Different
         </h2>
 
@@ -94,8 +94,8 @@ export function About() {
       </section>
 
       {/* CTA */}
-      <section className="pb-28 px-6 text-center">
-        <h2 className="font-lora text-3xl font-black text-text">
+      <section className="px-5 pb-20 text-center sm:px-6 sm:pb-28">
+        <h2 className="font-lora text-2xl sm:text-3xl font-black text-text">
           Have something in mind?
         </h2>
         <p className="font-quicksand text-text-muted mt-3">
@@ -106,7 +106,7 @@ export function About() {
           href="https://wa.me/9779843114156"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block mt-8 px-8 py-3 bg-[#A64B42] text-white text-lg font-bold rounded-xl hover:bg-[#8B3D35] hover:scale-105 transition-all duration-300 shadow-xl"
+          className="inline-block mt-8 rounded-xl bg-[#A64B42] px-6 py-3 text-base font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#8B3D35] sm:px-8 sm:text-lg"
         >
           Chat on WhatsApp →
         </a>

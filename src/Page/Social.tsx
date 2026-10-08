@@ -44,15 +44,15 @@ export function Social() {
     <div className="relative min-h-screen bg-body">
       <Navbar />
 
-      <section className="pt-15 pb-28 px-6 md:px-10 lg:px-20 bg-linear-to-b from-body via-surface-alt to-body">
+      <section className="bg-linear-to-b from-body via-surface-alt to-body px-5 pt-10 pb-20 sm:px-6 md:px-10 md:pb-24 lg:px-20">
         
         {/* HEADER */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="font-quicksand text-xs font-bold tracking-[0.35em] uppercase text-[#A64B42] mb-4">
+        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+          <p className="font-quicksand text-xs font-bold tracking-[0.2em] uppercase text-[#A64B42] mb-4 sm:tracking-[0.35em]">
             ✦ Stay Connected ✦
           </p>
 
-          <h1 className="font-lora text-4xl md:text-5xl font-bold text-text">
+          <h1 className="font-lora text-3xl font-bold text-text md:text-5xl">
             Let's Connect
           </h1>
 
@@ -77,7 +77,7 @@ export function Social() {
                 relative
                 overflow-hidden
                 rounded-2xl
-                p-7
+                p-5 sm:p-7
                 bg-card
                 border border-[#D4C7A9]/40
                 shadow-sm
@@ -149,7 +149,7 @@ export function Social() {
               </h3>
 
               {/* HANDLE */}
-              <p className="relative font-quicksand text-sm text-text-muted mt-2">
+              <p className="relative mt-2 max-w-full break-words font-quicksand text-sm text-text-muted">
                 {s.handle}
               </p>
 

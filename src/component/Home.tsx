@@ -19,15 +19,15 @@ export function Home() {
       />
 
       {/* HERO SECTION */}
-      <section className="relative pl-6 sm:pl-16 lg:pl-45 pt-40 sm:pt-60 pb-24 sm:pb-40">
-        <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs sm:text-sm uppercase mb-3">
+      <section className="relative mx-auto max-w-7xl px-5 pt-24 pb-20 sm:px-10 sm:pt-36 sm:pb-28 lg:px-16 lg:pt-52 lg:pb-36">
+        <p className="font-quicksand text-[#A64B42] tracking-[0.2em] sm:tracking-[0.35em] text-xs sm:text-sm uppercase mb-3">
           ✦ Handmade Crochet ✦
         </p>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-recoleta font-bold leading-tight">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-recoleta font-bold leading-tight">
           Handmade with Love,
         </h1>
-        <p className="text-3xl sm:text-4xl lg:text-5xl font-nunito mt-1">
+        <p className="text-2xl sm:text-4xl lg:text-5xl font-nunito mt-1">
           One Stitch at a Time
         </p>
 
@@ -50,7 +50,7 @@ export function Home() {
         id="products"
         className="bg-linear-to-b from-[#E8DFC9] to-[#EFE4CE] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20"
       >
-        <div className="px-6 sm:px-10 lg:px-30">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           {/* Header */}
           <header className="text-center mb-10 lg:mb-12">
             <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs sm:text-sm uppercase mb-2">
@@ -67,7 +67,7 @@ export function Home() {
 
           {/* Products Grid */}
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6"
             role="list"
             aria-label="Featured products"
           >

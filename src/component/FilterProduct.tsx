@@ -14,8 +14,8 @@ export function FilterProduct({ filters, setFilters }: Props) {
     setFilters({ ...filters, [key]: value });
 
   return (
-    <div className="w-65 shrink-0 self-start bg-[#dbcfba]/60 rounded-2xl p-5">
-      <p className="text-2xl font-semibold font-serif mb-6">Filter</p>
+    <div className="w-full shrink-0 self-start rounded-2xl bg-[#dbcfba]/60 p-4 sm:p-5 lg:w-65">
+      <p className="mb-5 font-serif text-xl font-semibold sm:mb-6 sm:text-2xl">Filter</p>
 
       {/* SEARCH */}
       <div className="mb-6">
@@ -41,7 +41,7 @@ export function FilterProduct({ filters, setFilters }: Props) {
             <button
               key={item}
               onClick={() => update("category", item)}
-              className={`px-3 py-1.5 rounded-full cursor-pointer transition-all text-sm font-medium ${
+              className={`min-h-10 px-3 py-1.5 rounded-full cursor-pointer transition-all text-sm font-medium ${
                 filters.category === item
                   ? "bg-[#A64B42] text-white shadow-md"
                   : "bg-white text-[#2B1D1A] hover:bg-[#A64B42]/10 border border-[#D4C7A9]"

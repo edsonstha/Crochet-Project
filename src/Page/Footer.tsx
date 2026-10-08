@@ -4,8 +4,8 @@ const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="bg-linear-to-t from-surface-alt to-[#e2d7c4] pt-5 pb-5 px-7 md:px-18">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="bg-linear-to-t from-surface-alt to-[#e2d7c4] px-5 pt-5 pb-5 sm:px-7 md:px-12 lg:px-18">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-3 md:gap-8">
         {/* BRAND */}
         <div>
           <div className="flex items-center group">
@@ -106,7 +106,7 @@ export function Footer() {
               </a>
             </li>
 
-            <li className="flex gap-4 pt-2">
+            <li className="flex flex-wrap gap-x-4 gap-y-2 pt-2">
               <a
                 href="#"
                 className="hover:text-accent hover:-translate-y-0.5 transition-all duration-200"
@@ -135,7 +135,7 @@ export function Footer() {
       </div>
 
       {/* COPYRIGHT */}
-      <div className="mt-8 pt-5 border-t border-border flex flex-col md:flex-row justify-between items-center gap-2">
+      <div className="mx-auto mt-7 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-border pt-4 text-center md:flex-row">
         <p className="font-quicksand text-xs md:text-sm text-text-soft">
           © {year} Shrestha Crochet. All rights reserved.
         </p>
