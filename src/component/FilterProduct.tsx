@@ -1,3 +1,4 @@
+
 import { products } from "../data/Products";
 import type { Filters } from "../Page/Products";
 
@@ -86,7 +87,11 @@ export function FilterProduct({ filters, setFilters }: Props) {
             onChange={(e) => update("inStockOnly", e.target.checked)}
             className="accent-[#A64B42] w-4 h-4 cursor-pointer"
           />
-          In Stock only
+          In Stock only (
+          {filters.inStockOnly
+            ? products.filter((p) => p.available).length
+            : products.length}
+          )
         </label>
       </div>
 

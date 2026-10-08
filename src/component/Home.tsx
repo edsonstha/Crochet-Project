@@ -45,9 +45,13 @@ export function Home() {
           id="products"
           className="mt-10 ml-30 mr-20 mb-20 grid grid-cols-[repeat(auto-fit,minmax(20rem,1fr))] gap-6"
         >
-          {products.slice(0, 5).map((item) => (
-            <ProductCard key={item.id} product={item} />
-          ))}
+          {products
+            .slice()
+            .sort(() => Math.random() - 0.5) 
+            .slice(0, 5) 
+            .map((item) => (
+              <ProductCard key={item.id} product={item} />
+            ))}
         </section>
       </div>
       <Footer />

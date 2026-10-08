@@ -7,6 +7,7 @@ export type Product = {
   sec?: string;
   description: string;
   available: boolean;
+  keyword: string[];
 };
 
 export const products: Product[] = [
@@ -18,7 +19,8 @@ export const products: Product[] = [
     src: "/items/product1.png",
     sec: "/items/product2.png",
     description: "Adorable handmade crochet bunny with soft cotton yarn. Perfect for babies and toddlers — gentle, safe, and huggable.",
-    available: true
+    available: true,
+    keyword: ["bunny", "toy", "animal", "amigurumi", "baby", "gift", "cotton"]
   },
   {
     id: "2",
@@ -28,7 +30,8 @@ export const products: Product[] = [
     src: "/items/product2.png",
     sec: "/items/product2.png",
     description: "Stylish eco-friendly tote bag hand-crocheted with durable cotton yarn. Spacious, lightweight, and perfect for everyday use.",
-    available: false
+    available: false,
+    keyword: ["tote", "bag", "eco-friendly", "cotton", "everyday", "shopping", "lightweight"]
   },
   {
     id: "3",
@@ -38,7 +41,8 @@ export const products: Product[] = [
     src: "/items/product3.png",
     sec: "",
     description: "Handcrafted amigurumi doll with detailed stitching and cute outfit. A timeless keepsake gift for little ones.",
-    available: true
+    available: true,
+    keyword: ["doll", "amigurumi", "girl", "keepsake", "gift", "handcrafted", "stuffed"]
   },
   {
     id: "4",
@@ -48,7 +52,8 @@ export const products: Product[] = [
     src: "/items/product4.png",
     sec: "/items/product4.png",
     description: "Soft crochet rattle with a gentle wooden ring inside. Safe for tiny hands and soothing for teething babies.",
-    available: false
+    available: false,
+    keyword: ["rattle", "baby", "wooden", "teething", "soothing", "safe", "infant"]
   },
   {
     id: "5",
@@ -58,7 +63,8 @@ export const products: Product[] = [
     src: "/items/product5.png",
     sec: "/items/product5.png",
     description: "Natural wooden teether wrapped in soft crochet yarn. Gentle on gums and easy for babies to grip.",
-    available: true
+    available: true,
+    keyword: ["teether", "wooden", "baby", "gums", "natural", "grip", "teething"]
   },
   {
     id: "6",
@@ -68,7 +74,8 @@ export const products: Product[] = [
     src: "/items/product6.png",
     sec: "",
     description: "Cozy hand-crocheted blanket made with premium baby-safe yarn. Warm, breathable, and perfect for naps.",
-    available: true
+    available: true,
+    keyword: ["blanket", "baby", "cozy", "warm", "breathable", "nap", "premium"]
   },
   {
     id: "7",
@@ -78,7 +85,8 @@ export const products: Product[] = [
     src: "/items/product7.png",
     sec: "",
     description: "Handmade crochet sweater with a soft, breathable weave. Stylish, warm, and perfect for chilly days.",
-    available: false
+    available: false,
+    keyword: ["sweater", "warm", "breathable", "winter", "cozy", "knit", "wearable"]
   },
   {
     id: "8",
@@ -88,7 +96,8 @@ export const products: Product[] = [
     src: "/items/product8.png",
     sec: "",
     description: "Cute mini crochet flower keychain — a tiny handmade charm to brighten your keys or bag.",
-    available: true
+    available: true,
+    keyword: ["keychain", "flower", "mini", "charm", "cute", "accessory", "small"]
   },
   {
     id: "9",
@@ -98,7 +107,8 @@ export const products: Product[] = [
     src: "/items/product9.png",
     sec: "",
     description: "Sweet amigurumi elephant with floppy ears and soft yarn. A comforting cuddle buddy for babies.",
-    available: false
+    available: false,
+    keyword: ["elephant", "toy", "animal", "amigurumi", "baby", "cuddle", "soft"]
   },
   {
     id: "10",
@@ -108,6 +118,7 @@ export const products: Product[] = [
     src: "/items/product10.png",
     sec: "",
     description: "Trendy hand-crocheted shoulder bag with a sturdy strap and roomy interior. A stylish everyday accessory.",
-    available: true
+    available: true,
+    keyword: ["shoulder", "bag", "strap", "roomy", "trendy", "everyday", "accessory"]
   }
 ];

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 const year = new Date().getFullYear();
 
 export function Footer() {
@@ -24,27 +25,26 @@ export function Footer() {
           </h4>
           <ul className="space-y-2 font-quicksand text-text-muted">
             <li>
-              <a href="/#home" className="hover:text-accent transition-colors">
+              <Link to="/#home" className="hover:text-accent transition-colors">
                 Home
-              </a>
+              </Link>
             </li>
             <li>
-              <a
-                href="/#products"
+              <Link to="/products"
                 className="hover:text-accent transition-colors"
               >
                 Products
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/About" className="hover:text-accent transition-colors">
+              <Link to="/About" className="hover:text-accent transition-colors">
                 About
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/Social" className="hover:text-accent transition-colors">
+              <Link to="/Social" className="hover:text-accent transition-colors">
                 Social
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
@@ -57,15 +57,15 @@ export function Footer() {
             <li>✉ cozyknots@gmail.com</li>
             <li>☎ +977 98XXXXXXXX</li>
             <li className="flex gap-3 pt-2">
-              <a href="#" className="hover:text-accent transition-colors">
+              <Link to="#" className="hover:text-accent transition-colors">
                 Instagram
-              </a>
-              <a href="#" className="hover:text-accent transition-colors">
+              </Link>
+              <Link to="#" className="hover:text-accent transition-colors">
                 Facebook
-              </a>
-              <a href="https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc" className="hover:text-accent transition-colors">
+              </Link>
+              <Link to="https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc" className="hover:text-accent transition-colors">
                 TikTok
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
