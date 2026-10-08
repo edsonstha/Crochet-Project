@@ -3,57 +3,101 @@ import { products } from "../data/Products";
 import { Footer } from "../Page/Footer";
 import { ProductCard } from "./ProductCard";
 import "./css/Home.css";
+import { Link } from "react-router-dom";
 
 export function Home() {
   return (
     <div id="home" className="relative">
       <Navbar />
+
+      {/* Background decorative image */}
       <img
         src="/bg-image.png"
-        alt="image"
+        alt=""
         width={1200}
-        className="absolute top-15 right-0"
+        className="absolute top-15 right-4 hidden md:block pointer-events-none"
       />
-      <section className="relative pl-35 pt-90 pb-40">
-        <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-sm uppercase mb-3">
+
+      {/* HERO SECTION */}
+      <section className="relative pl-6 sm:pl-16 lg:pl-45 pt-40 sm:pt-60 pb-24 sm:pb-40">
+        <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs sm:text-sm uppercase mb-3">
           ✦ Handmade Crochet ✦
         </p>
 
-        <p className="text-6xl font-recoleta font-bold leading-tight">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-recoleta font-bold leading-tight">
           Handmade with Love,
+        </h1>
+        <p className="text-3xl sm:text-4xl lg:text-5xl font-nunito mt-1">
+          One Stitch at a Time
         </p>
-        <p className="text-5xl font-nunito mt-1">One Stitch at a Time</p>
 
-        <p className="font-quicksand text-xl text-[#2B1D1A]/70 mt-5 max-w-md">
-          Toys · Bags · Dolls · Clothing · Rattles & Teethers
+        <p className="font-quicksand text-base sm:text-lg lg:text-xl text-[#2B1D1A]/70 mt-5 max-w-md">
+          Toys · Bags · Dolls · Clothing · Rattles &amp; Teethers
         </p>
 
         <button
-          className="text-white text-xl font-bold cursor-pointer
-      mt-6 px-8 py-3 bg-[#A64B42] rounded-xl
-      hover:bg-[#8B3D35] hover:scale-105
-      transition-all duration-300 shadow-2xl"
+          className="text-white text-base sm:text-lg lg:text-xl font-bold cursor-pointer
+            mt-6 px-6 sm:px-8 py-3 bg-[#A64B42] rounded-xl
+            hover:bg-[#8B3D35] hover:scale-105
+            transition-all duration-300 shadow-2xl"
         >
           Shop Now →
         </button>
       </section>
 
-      <div className="relative pt-20 pb-40 bg-linear-to-b from-[#E8DFC9] to-[#EFE4CE]">
-        {" "}
-        <h1 className="text-center text-4xl font-black">Featured</h1>
-        <section
-          id="products"
-          className="mt-10 ml-30 mr-20 mb-20 grid grid-cols-[repeat(auto-fit,minmax(20rem,1fr))] gap-6"
-        >
-          {products
-            .slice()
-            .sort(() => Math.random() - 0.5) 
-            .slice(0, 5) 
-            .map((item) => (
-              <ProductCard key={item.id} product={item} />
-            ))}
-        </section>
-      </div>
+      {/* FEATURED SECTION */}
+      <section
+        id="products"
+        className="bg-linear-to-b from-[#E8DFC9] to-[#EFE4CE] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20"
+      >
+        <div className="px-6 sm:px-10 lg:px-30">
+          {/* Header */}
+          <header className="text-center mb-10 lg:mb-12">
+            <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs sm:text-sm uppercase mb-2">
+              ✦ Our Collection ✦
+            </p>
+            <h2 className="font-lora font-bold text-2xl sm:text-3xl lg:text-4xl text-[#2B1D1A]">
+              Featured Products
+            </h2>
+            <p className="font-quicksand text-sm sm:text-base text-[#6E5C50] mt-3 max-w-2xl mx-auto">
+              Handpicked favorites — each piece made with care and attention to
+              detail.
+            </p>
+          </header>
+
+          {/* Products Grid */}
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            role="list"
+            aria-label="Featured products"
+          >
+            {products
+              .slice()
+              .sort(() => Math.random() - 0.5)
+              .slice(0, 5)
+              .map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+          </div>
+
+          {/* View All CTA */}
+          <div className="text-center mt-12 sm:mt-16">
+            <Link
+              to="/products"
+              className="group inline-flex items-center gap-2 bg-[#A64B42] text-white
+                rounded-2xl px-6 sm:px-8 py-3 font-nunito font-bold text-sm sm:text-base
+                shadow-lg hover:bg-[#8f4943] hover:shadow-xl
+                transition-all duration-300 hover:-translate-y-0.5"
+            >
+              View All Products
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

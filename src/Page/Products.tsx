@@ -41,7 +41,23 @@ export default function Products() {
   return (
     <>
       <Navbar />
-      <div className="flex gap-8 px-10 py-10 pt-30">
+      <header className=" lg:mb-12 pt-15 px-25">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="font-quicksand text-accent tracking-[0.35em] text-xs sm:text-sm uppercase mb-2">
+                ✦ Shop All ✦
+              </p>
+              <h1 className="font-lora font-black text-3xl sm:text-4xl lg:text-5xl text-text">
+                All Products
+              </h1>
+            </div>
+            <p className="font-quicksand text-text-muted text-sm hidden sm:block">
+              {filtered.length} product{filtered.length !== 1 ? "s" : ""} found
+            </p>
+          </div>
+        </header>
+
+      <div className="flex gap-8 px-8 pb-10 pt-0">
         <FilterProduct filters={filters} setFilters={setFilters} />
         <div className="flex-1 grid grid-cols-[repeat(auto-fit,minmax(20rem,22rem))] gap-6 items-start">  {filtered.map((item) => (
             <ProductCard key={item.id} product={item} />

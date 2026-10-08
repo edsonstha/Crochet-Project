@@ -1,22 +1,32 @@
+import { useEffect, useState } from "react";
 import "./css/Navbar.css";
 import { Link } from "react-router-dom";
 export function Navbar() {
+    const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    onScroll(); // check on mount
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [])
   return (
     <div
-      className="flex bg-[#ece8e1] mt-2 ml-30 mr-40 rounded-xl justify-between
-  lg:min-w-316 fixed z-50"
+      className={`flex sticky top-0 justify-between z-50 transition-all duration-300 ${
+        scrolled ? "bg-[#ece8e1] shadow-md" : "bg-transparent"
+      }`}
     >
+      {" "}
       <Link to="/#home">
         <div
-          className="flex pl-6 font-serif 
+          className="flex pl-6 font-serif ml-2 
         font-semibold text-xl cursor-pointer"
         >
           <img src="/logo.png" alt="logo" width={60} height={50} />
           <p className="mt-6 ml-2 font-lora">Cozy Knots</p>
         </div>
       </Link>
-
-      <div className="mr-10">
+      <div className="mr-15">
         <ul className="flex">
           <Link to="/#home">
             <li className="list">Home</li>

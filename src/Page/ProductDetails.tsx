@@ -1,3 +1,4 @@
+
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { products } from "../data/Products";
 import { Navbar } from "../component/Navbar";
@@ -16,11 +17,18 @@ export default function ProductDetails() {
 
   if (!product) {
     return (
-      <div>
+      <div className="min-h-screen bg-[#FAF7F2]">
         <Navbar />
-        <section className="pt-40 pb-20 px-6 text-center">
-          <p className="text-2xl font-black">Product Not Found</p>
-          <Link to="/" className="text-[#A64B42] underline mt-4 inline-block">
+
+        <section className="pt-20 pb-20 px-6 text-center">
+          <p className="font-lora text-3xl font-black text-[#2B1D1A]">
+            Product Not Found
+          </p>
+
+          <Link
+            to="/"
+            className="inline-block mt-5 text-[#A64B42] font-semibold hover:underline"
+          >
             ← Back to Home
           </Link>
         </section>
@@ -57,168 +65,372 @@ Please let me know if this product is available. Thank you! 😊`;
   const whatsappUrl = `https://wa.me/${phone}?text=${encodedMsg}`;
 
   const images: string[] = [product.src ?? "", product.sec ?? ""].filter(
-    Boolean
+    Boolean,
   );
 
   const prev = () =>
     setActiveIndex((i) => (i - 1 + images.length) % images.length);
-  const next = () =>
-    setActiveIndex((i) => (i + 1) % images.length);
+
+  const next = () => setActiveIndex((i) => (i + 1) % images.length);
 
   const soldOut = product.available === false;
 
   return (
-    <div>
+    <div className="min-h-screen text-[#2B1D1A]">
       <Navbar />
 
-      <section className="pt-40 pb-28 px-6">
-        <div className="max-w-6xl mx-auto mb-8">
+      <section className="pt-10 md:pt-10 pb-20 md:pb-28 px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto">
+
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-1 bg-[#A64B42]/10 hover:bg-[#A64B42] text-[#A64B42] hover:text-white font-bold px-5 py-2 rounded-lg transition-all duration-200 cursor-pointer text-sm"
-            aria-label="Go back"
+            className="group flex items-center gap-2 mb-8
+            text-sm font-bold text-[#6E5C50]
+            hover:text-[#A64B42]
+            transition-all duration-200 cursor-pointer"
           >
-            ← Back
+            <span
+              className="flex items-center justify-center w-7 h-7
+              rounded-full border border-[#D4C7A9]
+              bg-white
+              group-hover:border-[#A64B42]
+              group-hover:bg-[#A64B42]
+              group-hover:text-white
+              transition-all duration-200"
+            >
+              ←
+            </span>
+
+            Back
           </button>
-        </div>
+          <div
+            className="grid grid-cols-1 lg:grid-cols-2
+            gap-10 lg:gap-16
+            bg-[#d3cbbd]
+            rounded-3xl
+            p-5 sm:p-7 lg:p-10
+            border border-[#E6DED2]
+            shadow-[0_15px_50px_rgba(67,45,35,0.08)]"
+          >
 
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 rounded-2xl p-8">
-          {/* IMAGE COLUMN */}
-          <div>
-            <div className="relative overflow-hidden rounded-xl">
-              <img
-                src={getImagePath(images[activeIndex])}
-                alt={product.name}
-                className="w-full h-96 object-cover transition-transform duration-500 hover:scale-125 cursor-zoom-in"
-              />
+            <div>
+              <div
+                className="relative overflow-hidden rounded-2xl
+                bg-[#F1ECE5]
+                border border-[#E6DED2]"
+              >
+                <img
+                  src={getImagePath(images[activeIndex])}
+                  alt={product.name}
+                  className="w-full h-[360px] sm:h-[450px]
+                  lg:h-[500px]
+                  object-cover
+                  transition-transform duration-700
+                  hover:scale-105"
+                />
 
-              {/* Prev arrow */}
+                {images.length > 1 && (
+                  <div
+                    className="absolute top-4 right-4
+                    bg-black/50 backdrop-blur-sm
+                    text-white text-xs font-semibold
+                    px-3 py-1.5 rounded-full"
+                  >
+                    {activeIndex + 1} / {images.length}
+                  </div>
+                )}
+
+                {images.length > 1 && (
+                  <button
+                    onClick={prev}
+                    className="absolute left-4 top-1/2
+                    -translate-y-1/2
+                    w-11 h-11
+                    rounded-full
+                    bg-white/90
+                    backdrop-blur-sm
+                    text-[#A64B42]
+                    text-2xl
+                    shadow-lg
+                    hover:bg-[#A64B42]
+                    hover:text-white
+                    hover:scale-105
+                    transition-all duration-200
+                    cursor-pointer"
+                    aria-label="Previous image"
+                  >
+                    ‹
+                  </button>
+                )}
+
+                {images.length > 1 && (
+                  <button
+                    onClick={next}
+                    className="absolute right-4 top-1/2
+                    -translate-y-1/2
+                    w-11 h-11
+                    rounded-full
+                    bg-white/90
+                    backdrop-blur-sm
+                    text-[#A64B42]
+                    text-2xl
+                    shadow-lg
+                    hover:bg-[#A64B42]
+                    hover:text-white
+                    hover:scale-105
+                    transition-all duration-200
+                    cursor-pointer"
+                    aria-label="Next image"
+                  >
+                    ›
+                  </button>
+                )}
+
+                {images.length > 1 && (
+                  <div
+                    className="absolute bottom-4 left-1/2
+                    -translate-x-1/2
+                    flex gap-2
+                    bg-black/30 backdrop-blur-sm
+                    px-3 py-2 rounded-full"
+                  >
+                    {images.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setActiveIndex(i)}
+                        className={`h-2 rounded-full cursor-pointer
+                        transition-all duration-300 ${
+                          activeIndex === i
+                            ? "w-6 bg-white"
+                            : "w-2 bg-white/60 hover:bg-white"
+                        }`}
+                        aria-label={`Go to image ${i + 1}`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {images.length > 1 && (
-                <button
-                  onClick={prev}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-[#A64B42] font-bold text-2xl w-10 h-10 rounded-full shadow-md cursor-pointer flex items-center justify-center transition-all pb-1"
-                  aria-label="Previous image"
-                >
-                  ‹
-                </button>
-              )}
-
-              {/* Next arrow */}
-              {images.length > 1 && (
-                <button
-                  onClick={next}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-[#A64B42] font-bold text-2xl w-10 h-10 rounded-full shadow-md cursor-pointer flex items-center justify-center transition-all pb-1"
-                  aria-label="Next image"
-                >
-                  ›
-                </button>
-              )}
-
-              {/* Dots */}
-              {images.length > 1 && (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-2">
-                  {images.map((_, i) => (
+                <div className="flex gap-3 mt-4 overflow-x-auto pb-1">
+                  {images.map((img, i) => (
                     <button
-                      key={i}
+                      key={img}
                       onClick={() => setActiveIndex(i)}
-                      className={`w-2.5 h-2.5 rounded-full cursor-pointer transition-all ${
+                      className={`shrink-0 rounded-xl overflow-hidden
+                      border-2 transition-all duration-200
+                      ${
                         activeIndex === i
-                          ? "bg-[#A64B42] scale-125"
-                          : "bg-white/70 hover:bg-white"
+                          ? "border-[#A64B42] shadow-md scale-105"
+                          : "border-transparent hover:border-[#D4C7A9]"
                       }`}
-                      aria-label={`Go to image ${i + 1}`}
-                    />
+                    >
+                      <img
+                        src={getImagePath(img)}
+                        alt={`${product.name} ${i + 1}`}
+                        className="w-20 h-20 object-cover"
+                      />
+                    </button>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* Thumbnails */}
-            {images.length > 1 && (
-              <div className="flex gap-3 mt-4">
-                {images.map((img, i) => (
-                  <img
-                    key={img}
-                    src={getImagePath(img)}
-                    alt={`${product.name} ${i + 1}`}
-                    onClick={() => setActiveIndex(i)}
-                    className={`rounded-xl cursor-pointer w-25 h-25 object-cover border-2 transition-all ${
-                      activeIndex === i
-                        ? "border-[#A64B42] scale-105"
-                        : "border-transparent hover:border-[#A64B42]/50"
-                    }`}
-                  />
-                ))}
+            <div className="flex flex-col justify-center">
+
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#A64B42]" />
+
+                <p
+                  className="font-quicksand
+                  text-[#A64B42]
+                  tracking-[0.25em]
+                  text-xs
+                  uppercase
+                  font-bold"
+                >
+                  {product.category}
+                </p>
               </div>
-            )}
-          </div>
 
-          {/* DETAILS COLUMN */}
-          <div className="flex flex-col justify-center">
-            {/* Category */}
-            <p className="font-quicksand text-[#A64B42] tracking-[0.35em] text-xs uppercase">
-              ✦ {product.category} ✦
-            </p>
+              <h1
+                className="font-lora
+                text-3xl sm:text-4xl lg:text-5xl
+                font-black
+                text-[#2B1D1A]
+                mt-4
+                leading-[1.1]"
+              >
+                {product.name}
+              </h1>
 
-            {/* Name */}
-            <h1 className="font-lora text-3xl md:text-4xl font-black text-[#2B1D1A] mt-2 leading-tight">
-              {product.name}
-            </h1>
+              <div className="flex items-center gap-4 mt-6 flex-wrap">
+                <p
+                  className="font-nunito
+                  text-3xl
+                  font-extrabold
+                  text-[#A64B42]"
+                >
+                  Rs. {product.price}
+                </p>
 
-            {/* Price + stock badge */}
-            <div className="flex items-center gap-4 mt-4 flex-wrap">
-              <p className="font-nunito text-3xl font-bold text-[#A64B42]">
-                Rs. {product.price}
-              </p>
+                {soldOut ? (
+                  <span
+                    className="inline-flex items-center gap-2
+                    px-4 py-1.5
+                    rounded-full
+                    text-xs font-bold
+                    bg-red-50
+                    text-red-700
+                    border border-red-200"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-red-500" />
+                    Out of Stock
+                  </span>
+                ) : (
+                  <span
+                    className="inline-flex items-center gap-2
+                    px-4 py-1.5
+                    rounded-full
+                    text-xs font-bold
+                    bg-green-50
+                    text-green-700
+                    border border-green-200"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-green-500" />
+                    In Stock
+                  </span>
+                )}
+              </div>
+
+              <div className="h-px bg-[#E6DED2] my-7" />
+
+              <div>
+                <p
+                  className="font-quicksand
+                  text-sm
+                  font-bold
+                  text-[#6E5C50]
+                  uppercase
+                  tracking-wider
+                  mb-3"
+                >
+                  About this product
+                </p>
+
+                <p
+                  className="font-quicksand
+                  text-[#2B1D1A]/70
+                  leading-7
+                  text-[15px]"
+                >
+                  {product.description}
+                </p>
+              </div>
+
+              <div
+                className="mt-7
+                bg-[#FAF7F2]
+                border border-[#E6DED2]
+                rounded-2xl
+                p-5
+                space-y-3"
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex items-center justify-center
+                    w-8 h-8
+                    rounded-full
+                    bg-[#A64B42]/10"
+                  >
+                    🧶
+                  </span>
+
+                  <p className="font-quicksand text-sm text-[#6E5C50]">
+                    Handmade with love by Shrestha
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <span
+                    className="flex items-center justify-center
+                    w-8 h-8
+                    rounded-full
+                    bg-[#A64B42]/10"
+                  >
+                    ✦
+                  </span>
+
+                  <p className="font-quicksand text-sm text-[#6E5C50]">
+                    Made to order — ships in 3–5 days
+                  </p>
+                </div>
+              </div>
+
               {soldOut ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 border border-red-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                  Out of Stock
-                </span>
+                <button
+                  disabled
+                  className="mt-7
+                  w-full
+                  px-8 py-4
+                  bg-gray-300
+                  text-gray-600
+                  text-base
+                  font-bold
+                  rounded-xl
+                  cursor-not-allowed"
+                >
+                  Currently Unavailable
+                </button>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                  In Stock
-                </span>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group
+                  mt-7
+                  w-full
+                  px-8 py-4
+                  bg-[#A64B42]
+                  text-white
+                  text-base
+                  font-bold
+                  rounded-xl
+                  hover:bg-[#8B3D35]
+                  hover:-translate-y-0.5
+                  transition-all duration-300
+                  shadow-[0_8px_25px_rgba(166,75,66,0.25)]
+                  hover:shadow-[0_12px_30px_rgba(166,75,66,0.35)]
+                  inline-flex
+                  items-center
+                  justify-center
+                  gap-3"
+                >
+                  <span className="text-xl">💬</span>
+
+                  <span>Order on WhatsApp</span>
+
+                  <span
+                    className="group-hover:translate-x-1
+                    transition-transform duration-200"
+                  >
+                    →
+                  </span>
+                </a>
+              )}
+
+              {!soldOut && (
+                <p
+                  className="text-center
+                  text-xs
+                  text-[#8A7A70]
+                  font-quicksand
+                  mt-3"
+                >
+                  You'll be redirected to WhatsApp to confirm your order.
+                </p>
               )}
             </div>
-
-            {/* Divider */}
-            <div className="mt-6 border-t border-[#D4C7A9]"></div>
-
-            {/* Description */}
-            <p className="font-quicksand text-[#2B1D1A]/70 mt-6 leading-relaxed">
-              {product.description}
-            </p>
-
-            {/* Trust lines */}
-            <div className="mt-6 space-y-1.5">
-              <p className="font-quicksand text-sm text-[#6E5C50]">
-                🧶 Handmade with love by Shrestha
-              </p>
-              <p className="font-quicksand text-sm text-[#6E5C50]">
-                ✦ Made to order — ships in 3–5 days
-              </p>
-            </div>
-
-            {/* CTA */}
-            {soldOut ? (
-              <button
-                disabled
-                className="mt-8 px-8 py-3 bg-gray-400 text-white text-lg font-bold rounded-xl cursor-not-allowed opacity-70 w-fit"
-              >
-                Out of Stock
-              </button>
-            ) : (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 px-8 py-3 bg-[#A64B42] text-white text-lg font-bold rounded-xl hover:bg-[#8B3D35] hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer w-fit inline-flex items-center gap-2"
-              >
-                Order on WhatsApp →
-              </a>
-            )}
           </div>
         </div>
       </section>
@@ -227,3 +439,4 @@ Please let me know if this product is available. Thank you! 😊`;
     </div>
   );
 }
+

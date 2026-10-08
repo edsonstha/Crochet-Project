@@ -14,7 +14,7 @@ export function FilterProduct({ filters, setFilters }: Props) {
     setFilters({ ...filters, [key]: value });
 
   return (
-    <div className="w-60 shrink-0 self-start bg-[#dbcfba]/60 rounded-2xl p-5">
+    <div className="w-65 shrink-0 self-start bg-[#dbcfba]/60 rounded-2xl p-5">
       <p className="text-2xl font-semibold font-serif mb-6">Filter</p>
 
       {/* SEARCH */}

@@ -3,7 +3,7 @@ const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="bg-linear-to-t from-surface-alt to-[#e2d7c4] pt-10 pb-5 px-6 md:px-16">
+    <footer className="bg-linear-to-t from-surface-alt to-[#e2d7c4] pt-5 pb-5 px-6 md:px-16">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         <div>
