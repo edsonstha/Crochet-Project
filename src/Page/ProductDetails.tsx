@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { products } from "../data/Products";
 import { Navbar } from "../component/Navbar";
 import { useState, useEffect } from "react";
@@ -7,7 +7,7 @@ import { Footer } from "./Footer";
 export default function ProductDetails() {
   const { id } = useParams();
   const product = products.find((p) => p.id === id);
-
+  const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function ProductDetails() {
         <section className="pt-40 pb-20 px-6 text-center">
           <p className="text-2xl font-black">Product Not Found</p>
 
-          <Link to="/" className="text-[#A64B42] underline mt-4 inline-block">
+          <Link to="/" className="text-[#A64B42] underline mt-40 inline-block">
             ← Back to Home
           </Link>
         </section>
@@ -58,7 +58,9 @@ Please let me know if this product is available. Thank you! 😊`;
   const encodedMsg = encodeURIComponent(orderMessage);
   const whatsappUrl = `https://wa.me/${phone}?text=${encodedMsg}`;
 
-  const images: string[] = [product.src ?? "", product.sec ?? ""].filter(Boolean);
+  const images: string[] = [product.src ?? "", product.sec ?? ""].filter(
+    Boolean,
+  );
 
   const prev = () => {
     setActiveIndex((i) => (i - 1 + images.length) % images.length);
@@ -73,12 +75,15 @@ Please let me know if this product is available. Thank you! 😊`;
       <Navbar />
 
       <section className="pt-40 pb-28 px-6">
-        <Link
-          to="/#products"
-          className="inline-block mb-8 text-[#A64B42] font-bold hover:underline ml-30"
-        >
-          ← Back to Products
-        </Link>
+        <div className="flex gap-2 mb-8 max-w-6xl mx-auto">
+          <button
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-1 bg-[#A64B42]/10 hover:bg-[#A64B42] text-[#A64B42] hover:text-white font-bold px-5 py-2 rounded-lg transition-all duration-200 cursor-pointer text-sm"
+            aria-label="Go back"
+          >
+            ← Back
+          </button>
+        </div>
 
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 rounded-2xl p-8">
           <div>

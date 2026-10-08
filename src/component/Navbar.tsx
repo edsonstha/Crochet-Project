@@ -1,11 +1,12 @@
 import "./Navbar.css";
+import { Link } from "react-router-dom";
 export function Navbar() {
   return (
     <div
       className="flex bg-[#ece8e1] mt-2 ml-30 mr-40 rounded-xl justify-between
   lg:min-w-316 fixed z-50"
     >
-      <a href="/#home">
+      <Link to="/#home">
         <div
           className="flex pl-6 font-serif 
         font-semibold text-xl cursor-pointer"
@@ -13,22 +14,22 @@ export function Navbar() {
           <img src="/logo.png" alt="logo" width={60} height={50} />
           <p className="mt-6 ml-2 font-lora">Cozy Knots</p>
         </div>
-      </a>
+      </Link>
 
       <div className="mr-10">
         <ul className="flex">
-          <a href="/#home">
+          <Link to="/#home">
             <li className="list">Home</li>
-          </a>
-          <a href="/products">
+          </Link>
+          <Link to="/products">
             <li className="list">Product </li>
-          </a>
-          <a href="/About">
+          </Link>
+          <Link to="/About">
             <li className="list">About</li>
-          </a>
-          <a href="/Social">
+          </Link>
+          <Link to="/Social">
             <li className="list">Social</li>
-          </a>
+          </Link>
         </ul>
       </div>
     </div>

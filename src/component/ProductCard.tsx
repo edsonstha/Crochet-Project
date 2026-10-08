@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { Product } from "../data/Products";
+import type { Product } from "../data/Products"; //this is the card intefernce
 //Card detail shift to this with img, detail
 export function ProductCard({ product }: { product: Product }) {
   return (

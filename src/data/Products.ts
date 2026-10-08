@@ -46,7 +46,7 @@ export const products: Product[] = [
     price: "500",
     category: "Rattles",
     src: "/items/product4.png",
-    sec: "",
+    sec: "/items/product4.png",
     description: "Soft crochet rattle with a gentle wooden ring inside. Safe for tiny hands and soothing for teething babies.",
     available: false
   },
@@ -56,7 +56,7 @@ export const products: Product[] = [
     price: "450",
     category: "Teethers",
     src: "/items/product5.png",
-    sec: "",
+    sec: "/items/product5.png",
     description: "Natural wooden teether wrapped in soft crochet yarn. Gentle on gums and easy for babies to grip.",
     available: true
   },
