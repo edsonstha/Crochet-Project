@@ -19,13 +19,29 @@ export default function Products() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location.state]);
-  const [filters, setFilters] = useState<Filters>({
-    category: "All",
-    search: "",
-    inStockOnly: false,
-    maxPrice: 2500,
-    sortBy: "featured",
+
+  //for the localstorage
+  const [filters, setFilters] = useState<Filters>(() => {
+    const savedFilters = localStorage.getItem("productFilter");
+    if (savedFilters) {
+      try {
+        return {
+          search: "",
+          category: "All",
+          inStockOnly: false,
+          maxPrice: 2500,
+          sortBy: "featured",
+          ...JSON.parse(savedFilters),
+        };
+      } catch (error) {
+        console.error(error);
+      }
+    }
   });
+
+  useEffect(() => {
+    localStorage.setItem("productFilter", JSON.stringify(filters));
+  }, [filters]);
 
   const filtered = products
     .filter(
@@ -67,7 +83,11 @@ export default function Products() {
       </header>
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 pb-10 pt-0 sm:px-8 lg:flex-row lg:gap-8 lg:px-12">
-        <FilterProduct filters={filters} setFilters={setFilters} filtered={filtered.length}/>
+        <FilterProduct
+          filters={filters}
+          setFilters={setFilters}
+          filtered={filtered.length}
+        />
         <div className="grid min-w-0 flex-1 grid-cols-2 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (
             <ProductCard key={item.id} product={item} />

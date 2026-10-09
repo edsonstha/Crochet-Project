@@ -88,7 +88,7 @@ export function FilterProduct({ filters, setFilters, filtered }: Props) {
             onChange={(e) => update("inStockOnly", e.target.checked)}
             className="accent-[#A64B42] w-4 h-4 cursor-pointer"
           />
-          In Stock only ({filtered} product{filtered !== 1 ? "s" : ""})
+          In Stock only ({filtered})
         </label>
       </div>
 
