@@ -87,8 +87,8 @@ Please let me know if this product is available. Thank you! 😊`;
     <div className="min-h-screen text-[#2B1D1A]">
       <Navbar />
 
-      <section className="px-3 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 md:pt-10 md:pb-20 lg:px-8 lg:pb-24">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-3 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-16 md:pt-10 md:pb-10 lg:px-8 lg:pb-18">
+        <div className="max-w-5xl mx-auto">
           <button
             onClick={() => navigate(-1)}
             className="group flex items-center gap-2 mb-6 sm:mb-8
@@ -106,7 +106,7 @@ Please let me know if this product is available. Thank you! 😊`;
                 group-hover:text-white
                 transition-all duration-200"
             >
-              ←
+              <p className="mb-1">←</p>
             </span>
             Back
           </button>
@@ -130,9 +130,9 @@ Please let me know if this product is available. Thank you! 😊`;
                   src={getImagePath(images[activeIndex])}
                   alt={product.name}
                   className="w-full
-                    h-[260px] min-[390px]:h-[300px]
-                    sm:h-[400px] md:h-[480px]
-                    lg:h-[500px] xl:h-[560px]
+                    h-[240px] min-[370px]:h-[290px]
+                    sm:h-[390px] md:h-[460px]
+                    lg:h-[480px] xl:h-[500px]
                     object-cover
                     transition-transform duration-700
                     hover:scale-105"
@@ -213,7 +213,7 @@ Please let me know if this product is available. Thank you! 😊`;
               </div>
 
               {images.length > 1 && (
-                <div className="flex gap-2 sm:gap-3 mt-3 sm:mt-4 overflow-x-auto pb-1">
+                <div className="flex gap-2 sm:gap-3 mt-4 sm:mt-4 overflow-x-auto p-1">
                   {images.map((img, i) => (
                     <button
                       key={img}
@@ -231,7 +231,7 @@ Please let me know if this product is available. Thank you! 😊`;
                         alt={`${product.name} ${i + 1}`}
                         className="h-14 w-14 min-[390px]:h-16 min-[390px]:w-16
                           sm:h-18 sm:w-18 md:h-20 md:w-20
-                          object-cover"
+                          object-cover cursor-pointer"
                       />
                     </button>
                   ))}

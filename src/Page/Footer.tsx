@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+import { scrollToTop } from "../component/utils/scrollTop";
 const year = new Date().getFullYear();
 
 export function Footer() {
@@ -45,7 +45,7 @@ export function Footer() {
               <Link
                 to="/#home"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              >
+              onClick={()=> scrollToTop(1200)}>
                 Home
               </Link>
             </li>
@@ -54,7 +54,7 @@ export function Footer() {
               <Link
                 to="/products"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              >
+              onClick={()=> scrollToTop(1200)}>
                 Products
               </Link>
             </li>
@@ -63,7 +63,7 @@ export function Footer() {
               <Link
                 to="/About"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              >
+              onClick={()=> scrollToTop(1200)}>
                 About
               </Link>
             </li>
@@ -72,7 +72,7 @@ export function Footer() {
               <Link
                 to="/Social"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              >
+              onClick={()=> scrollToTop(1200)}>
                 Social
               </Link>
             </li>

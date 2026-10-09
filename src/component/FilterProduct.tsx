@@ -7,7 +7,6 @@ type Props = {
   filtered: Number;
 };
 export function FilterProduct({ filters, setFilters, filtered }: Props) {
-  console.log(filtered)
   const categories = ["All", ...new Set(products.map((p) => p.category))];
 
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) =>
@@ -43,7 +42,7 @@ export function FilterProduct({ filters, setFilters, filtered }: Props) {
             <button
               key={item}
               onClick={() => update("category", item)}
-              className={`min-h-10 px-3 py-1.5 rounded-full cursor-pointer transition-all text-sm font-medium ${
+              className={`min-h-10 px-3.5 py-1.5 rounded-full cursor-pointer transition-all text-sm font-medium ${
                 filters.category === item
                   ? "bg-[#A64B42] text-white shadow-md"
                   : "bg-white text-[#2B1D1A] hover:bg-[#A64B42]/10 border border-[#D4C7A9]"
