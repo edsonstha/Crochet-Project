@@ -4,7 +4,7 @@ import type { Filters } from "../Page/Products";
 type Props = {
   filters: Filters;
   setFilters: (f: Filters) => void;
-  filtered: Number;
+  filtered: number;
 };
 export function FilterProduct({ filters, setFilters, filtered }: Props) {
   const categories = ["All", ...new Set(products.map((p) => p.category))];
