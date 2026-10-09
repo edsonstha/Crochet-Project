@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       to={`/product/${product.id}`}
-      className="group block h-full min-w-0 rounded-xl border border-[#D4C7A9] bg-card p-3 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+      className="group block min-w-0 rounded-xl border border-[#D4C7A9] bg-card p-3 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl "
     >
       {/* Image wrapper */}
     <div className="relative">

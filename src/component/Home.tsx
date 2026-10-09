@@ -2,8 +2,9 @@ import { Navbar } from "./Navbar";
 import { products } from "../data/Products";
 import { Footer } from "../Page/Footer";
 import { ProductCard } from "./ProductCard";
-import "./css/Home.css";
 import { Link } from "react-router-dom";
+import { scrollToTop } from "./utils/scrollTop";
+import "./css/Home.css";
 
 export function Home() {
   return (
@@ -84,6 +85,7 @@ export function Home() {
           <div className="text-center mt-12 sm:mt-16">
             <Link
               to="/products"
+              onClick={() => scrollToTop(1200)}
               className="group inline-flex items-center gap-2 bg-[#A64B42] text-white
                 rounded-2xl px-6 sm:px-8 py-3 font-nunito font-bold text-sm sm:text-base
                 shadow-lg hover:bg-[#8f4943] hover:shadow-xl

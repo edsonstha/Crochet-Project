@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./css/Navbar.css";
 import { Link } from "react-router-dom";
+import { scrollToTop } from "./utils/scrollTop";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -14,8 +15,7 @@ export function Navbar() {
     <div
       className={`sticky top-0 z-50 flex w-full flex-col gap-2 px-3 py-2 transition-all duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 lg:px-8 ${
         scrolled ? "bg-[#ece8e1] shadow-md" : "bg-transparent"
-      }`}
-    >
+      }`}>
       <Link to="/#home" className="min-w-0 shrink-0">
         <div className="flex min-w-0 items-center cursor-pointer group">
           <img
@@ -25,9 +25,7 @@ export function Navbar() {
       w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14
       object-contain
       transition-transform duration-300
-      group-hover:scale-105
-    "
-          />
+      group-hover:scale-105"/>
 
           <div className="ml-2 flex flex-col justify-center leading-none">
             <p
@@ -39,23 +37,19 @@ export function Navbar() {
         tracking-wide
         text-[#2B1D1A]
         transition-all duration-300
-        group-hover:text-[#A64B42]
-      "
-            >
+        group-hover:text-[#A64B42]" >
               𝒮𝒽𝓇𝑒𝓈𝓉𝒽𝒶
             </p>
 
-            <p
-              className="
+            <p className="
         font-quicksand
         text-[8px] sm:text-[9px]
         font-bold
         tracking-[0.28em] sm:tracking-[0.38em]
         text-[#A64B42]
         mt-1
-        ml-0.5
-      "
-            >
+        ml-0.5"
+              onClick={() => scrollToTop(1200)}>
               CROCHET
             </p>
           </div>
@@ -64,16 +58,24 @@ export function Navbar() {
       <div className="w-full sm:w-auto">
         <ul className="flex w-full flex-wrap items-center justify-center gap-1 sm:justify-end sm:gap-0">
           <Link to="/#home">
-            <li className="list">Home</li>
+            <li className="list" onClick={() => scrollToTop(1200)}>
+              Home
+            </li>
           </Link>
           <Link to="/products">
-            <li className="list">Product </li>
+            <li className="list" onClick={() => scrollToTop(1200)}>
+              Product{" "}
+            </li>
           </Link>
           <Link to="/About">
-            <li className="list">About</li>
+            <li className="list" onClick={() => scrollToTop(1200)}>
+              About
+            </li>
           </Link>
           <Link to="/Social">
-            <li className="list">Social</li>
+            <li className="list" onClick={() => scrollToTop(1200)}>
+              Social
+            </li>
           </Link>
         </ul>
       </div>

@@ -1,13 +1,13 @@
-
 import { products } from "../data/Products";
 import type { Filters } from "../Page/Products";
 
 type Props = {
   filters: Filters;
   setFilters: (f: Filters) => void;
+  filtered: Number;
 };
-
-export function FilterProduct({ filters, setFilters }: Props) {
+export function FilterProduct({ filters, setFilters, filtered }: Props) {
+  console.log(filtered)
   const categories = ["All", ...new Set(products.map((p) => p.category))];
 
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) =>
@@ -15,7 +15,9 @@ export function FilterProduct({ filters, setFilters }: Props) {
 
   return (
     <div className="w-full shrink-0 self-start rounded-2xl bg-[#dbcfba]/60 p-4 sm:p-5 lg:w-65">
-      <p className="mb-5 font-serif text-xl font-semibold sm:mb-6 sm:text-2xl">Filter</p>
+      <p className="mb-5 font-serif text-xl font-semibold sm:mb-6 sm:text-2xl">
+        Filter
+      </p>
 
       {/* SEARCH */}
       <div className="mb-6">
@@ -87,11 +89,7 @@ export function FilterProduct({ filters, setFilters }: Props) {
             onChange={(e) => update("inStockOnly", e.target.checked)}
             className="accent-[#A64B42] w-4 h-4 cursor-pointer"
           />
-          In Stock only (
-          {filters.inStockOnly
-            ? products.filter((p) => p.available).length
-            : products.length}
-          )
+          In Stock only ({filtered} product{filtered !== 1 ? "s" : ""})
         </label>
       </div>
 
