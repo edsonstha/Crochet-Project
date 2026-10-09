@@ -1,9 +1,31 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Navbar } from "./../component/Navbar";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase";
 
 export function Login() {
   const [toggle, setToggle] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/admin");
+    } catch {
+      setError("Login failed. Please check your email and password.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <>
@@ -17,15 +39,15 @@ export function Login() {
           </div>
 
           {/* Form */}
-          <form
-            className="flex flex-col gap-6"
-            onSubmit={(e) => e.preventDefault()}
-          >
+          <form className="flex flex-col gap-6" onSubmit={handleLogin}>
             {/* Email */}
             <label className="flex flex-col gap-1">
               <p className="text-sm font-semibold text-[#2B1D1A]">Email</p>
               <input
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
                 className="border-b-2 border-[#a89c88] bg-transparent px-1 py-2 text-base text-[#2B1D1A] placeholder-[#8A7A70] outline-none transition-colors focus:border-[#A64B42]"
                 placeholder="Enter your email"
               />
@@ -38,6 +60,9 @@ export function Login() {
               <div className="relative">
                 <input
                   type={toggle ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
                   className="w-full border-b-2 border-[#a89c88] bg-transparent px-1 py-2 pr-12 text-base text-[#2B1D1A] placeholder-[#8A7A70] outline-none transition-colors focus:border-[#A64B42]"
                   placeholder="Enter your password"
                 />
@@ -64,13 +89,18 @@ export function Login() {
                 </button>
               </div>
             </label>
-
+            {error && (
+              <p className="text-sm text-red-600" role="alert">
+                {error}
+              </p>
+            )}
             {/* Submit */}
             <button
               type="submit"
               className="mt-2 w-full rounded-xl bg-[#A64B42] px-6 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8B3D35] hover:shadow-lg cursor-pointer"
+              disabled={loading}
             >
-              Login →
+              {loading ? "Logging in..." : "Login →"}
             </button>
 
             {/* Signup link */}

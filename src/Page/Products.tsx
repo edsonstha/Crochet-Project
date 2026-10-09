@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { products } from "../data/Products";
 import { ProductCard } from "../component/ProductCard";
 import { Navbar } from "../component/Navbar";
 import { Footer } from "./Footer";
 import { FilterProduct } from "./../component/FilterProduct";
 import { useLocation } from "react-router-dom";
+import { getProducts } from "../services/productService";
+import type { Product } from "../data/Products";
 
 export type Filters = {
   category: string;
@@ -23,6 +24,25 @@ const DEFAULT_FILTERS: Filters = {
 };
 
 export default function Products() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const data = await getProducts();
+        setProducts(data);
+      } catch (err) {
+        console.error(err);
+        setError("Unable to load products. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
   const location = useLocation();
 
   useEffect(() => {
@@ -95,9 +115,15 @@ export default function Products() {
           filtered={filtered.length}
         />
         <div className="grid min-w-0 flex-1 grid-cols-2 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((item) => (
-            <ProductCard key={item.id} product={item} />
-          ))}
+          {loading ? (
+            <p>Loading products...</p>
+          ) : error ? (
+            <p className="text-red-600">{error}</p>
+          ) : filtered.length === 0 ? (
+            <p>No products found.</p>
+          ) : (
+            filtered.map((item) => <ProductCard key={item.id} product={item} />)
+          )}
         </div>
       </div>
       <Footer />
