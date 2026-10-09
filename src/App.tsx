@@ -7,7 +7,7 @@ import { Signup } from "./Page/Signup";
 import ProductDetails from "./Page/ProductDetails";
 import Products from "./Page/Products";
 import { NotFound } from "./Page/NotFound";
-import { Admin } from "./Page/Admin";
+import { Admin } from "./Page/Admin/Admin";
 import { ProtectedRoute } from "./component/ProtectedRoute";
 import "./App.css";
 
