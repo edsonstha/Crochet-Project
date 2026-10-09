@@ -7,6 +7,7 @@ import { Signup } from "./Page/Signup";
 import ProductDetails from "./Page/ProductDetails";
 import Products from "./Page/Products";
 import "./App.css";
+import { NotFound } from "./Page/NotFound";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
   <Route path="/product/:id" element={<ProductDetails />} />
   <Route path='/login' element={<Login />}/>
   <Route path='/signup' element={<Signup />}/>
+  <Route path='*' element={<NotFound />}/>
 </Routes>
     </>
   );

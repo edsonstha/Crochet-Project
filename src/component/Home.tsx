@@ -14,9 +14,9 @@ export function Home() {
       {/* Background decorative image */}
       <img
         src="/bg-image.png"
-        alt=""
-        width={1200}
-        className="absolute top-15 right-4 hidden md:block pointer-events-none"
+        alt="bag image"
+        width={900}
+        className="absolute top-15 right-4 pointer-events-none"
       />
 
       {/* HERO SECTION */}
@@ -36,19 +36,21 @@ export function Home() {
           Toys · Bags · Dolls · Clothing · Rattles &amp; Teethers
         </p>
 
-        <button
-          className="text-white text-base sm:text-lg lg:text-xl font-bold cursor-pointer
-            mt-6 px-6 sm:px-8 py-3 bg-[#A64B42] rounded-xl
-            hover:bg-[#8B3D35] hover:scale-105
-            transition-all duration-300 shadow-2xl"
+        <Link
+          to="/products"
+          onClick={() => scrollToTop(900)}
+          className="inline-flex items-center gap-2 text-white text-base sm:text-lg lg:text-xl font-bold
+    mt-6 px-6 sm:px-8 py-3 bg-[#A64B42] rounded-xl
+    hover:bg-[#8B3D35] hover:scale-105
+    transition-all duration-300 shadow-2xl"
         >
           Shop Now →
-        </button>
+        </Link>
       </section>
 
       {/* FEATURED SECTION */}
       <section
-        id="products"
+        id="items"
         className="bg-linear-to-b from-[#E8DFC9] to-[#EFE4CE] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -85,7 +87,7 @@ export function Home() {
           <div className="text-center mt-12 sm:mt-16">
             <Link
               to="/products"
-              onClick={() => scrollToTop(1200)}
+              onClick={() => scrollToTop(900)}
               className="group inline-flex items-center gap-2 bg-[#A64B42] text-white
                 rounded-2xl px-6 sm:px-8 py-3 font-nunito font-bold text-sm sm:text-base
                 shadow-lg hover:bg-[#8f4943] hover:shadow-xl

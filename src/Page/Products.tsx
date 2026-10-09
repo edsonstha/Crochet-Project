@@ -14,31 +14,37 @@ export type Filters = {
   sortBy: string;
 };
 
+const DEFAULT_FILTERS: Filters = {
+  category: "All",
+  search: "",
+  inStockOnly: false,
+  maxPrice: 2500,
+  sortBy: "featured",
+};
+
 export default function Products() {
   const location = useLocation();
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (location.state?.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, [location.state]);
 
-  //for the localstorage
+  // Load filters from localStorage, fall back to defaults
   const [filters, setFilters] = useState<Filters>(() => {
-    const savedFilters = localStorage.getItem("productFilter");
-    if (savedFilters) {
-      try {
-        return {
-          search: "",
-          category: "All",
-          inStockOnly: false,
-          maxPrice: 2500,
-          sortBy: "featured",
-          ...JSON.parse(savedFilters),
-        };
-      } catch (error) {
-        console.error(error);
-      }
+    const saved = localStorage.getItem("productFilter");
+    if (!saved) return DEFAULT_FILTERS;
+
+    try {
+      return { ...DEFAULT_FILTERS, ...JSON.parse(saved) };
+    } catch (error) {
+      console.error("Failed to parse saved filters:", error);
+      return DEFAULT_FILTERS;
     }
   });
 
+  // Persist filters to localStorage on change
   useEffect(() => {
     localStorage.setItem("productFilter", JSON.stringify(filters));
   }, [filters]);

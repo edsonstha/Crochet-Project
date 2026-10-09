@@ -45,7 +45,7 @@ export function Footer() {
               <Link
                 to="/#home"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(1200)}>
+              onClick={()=> scrollToTop(900)}>
                 Home
               </Link>
             </li>
@@ -54,7 +54,7 @@ export function Footer() {
               <Link
                 to="/products"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(1200)}>
+              onClick={()=> scrollToTop(900)}>
                 Products
               </Link>
             </li>
@@ -63,7 +63,7 @@ export function Footer() {
               <Link
                 to="/About"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(1200)}>
+              onClick={()=> scrollToTop(900)}>
                 About
               </Link>
             </li>
@@ -72,7 +72,7 @@ export function Footer() {
               <Link
                 to="/Social"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(1200)}>
+              onClick={()=> scrollToTop(900)}>
                 Social
               </Link>
             </li>

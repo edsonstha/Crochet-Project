@@ -49,7 +49,7 @@ export function Navbar() {
         text-[#A64B42]
         mt-1
         ml-0.5"
-              onClick={() => scrollToTop(1200)}>
+              onClick={() => scrollToTop(900)}>
               CROCHET
             </p>
           </div>
@@ -58,22 +58,22 @@ export function Navbar() {
       <div className="w-full sm:w-auto">
         <ul className="flex w-full flex-wrap items-center justify-center gap-1 sm:justify-end sm:gap-0">
           <Link to="/#home">
-            <li className="list" onClick={() => scrollToTop(1200)}>
+            <li className="list" onClick={() => scrollToTop(900)}>
               Home
             </li>
           </Link>
           <Link to="/products">
-            <li className="list" onClick={() => scrollToTop(1200)}>
+            <li className="list" onClick={() => scrollToTop(900)}>
               Product{" "}
             </li>
           </Link>
           <Link to="/About">
-            <li className="list" onClick={() => scrollToTop(1200)}>
+            <li className="list" onClick={() => scrollToTop(900)}>
               About
             </li>
           </Link>
           <Link to="/Social">
-            <li className="list" onClick={() => scrollToTop(1200)}>
+            <li className="list" onClick={() => scrollToTop(900)}>
               Social
             </li>
           </Link>
