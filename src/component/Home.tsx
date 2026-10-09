@@ -1,23 +1,51 @@
+import { useEffect, useState } from "react";
 import { Navbar } from "./Navbar";
-import { products } from "../data/Products";
 import { Footer } from "../Page/Footer";
 import { ProductCard } from "./ProductCard";
 import { Link } from "react-router-dom";
 import { scrollToTop } from "./utils/scrollTop";
+import { getProducts } from "../services/productService";
+import type { Product } from "../data/Products";
 import "./css/Home.css";
 
 export function Home() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        setError("");
+        const data = await getProducts();
+
+        // Shuffle the products once when they are loaded, then show up to five.
+        const shuffledProducts = [...data].sort(() => Math.random() - 0.5);
+        setProducts(shuffledProducts);
+      } catch (error) {
+        console.error("Failed to load featured products:", error);
+        setError("We couldn't load our products right now. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
+
+  const featuredProducts = products.slice(0, 5);
+
   return (
     <div id="home" className="relative">
       <Navbar />
 
       {/* Background decorative image */}
-      <img
-        src="/bg-image.png"
-        alt="bag image"
-        width={900}
-        className="absolute top-15 right-4 pointer-events-none"
-      />
+<img
+  src="/bg-image.png"
+  alt=""
+  aria-hidden="true"
+  className="hidden lg:block absolute top-15 right-4 w-[900px] max-w-none pointer-events-none select-none"
+/>
 
       {/* HERO SECTION */}
       <section className="relative mx-auto max-w-7xl px-5 pt-24 pb-20 sm:px-10 sm:pt-36 sm:pb-28 lg:px-16 lg:pt-52 lg:pb-36">
@@ -74,11 +102,26 @@ export function Home() {
             role="list"
             aria-label="Featured products"
           >
-            {products
-              .slice()
-              .sort(() => Math.random() - 0.5)
-              .slice(0, 5)
-              .map((item) => (
+            {loading && (
+              <p className="col-span-full text-center text-[#6E5C50] py-8">
+                Loading our products...
+              </p>
+            )}
+
+            {!loading && error && (
+              <p className="col-span-full text-center text-red-700 py-8" role="alert">
+                {error}
+              </p>
+            )}
+
+            {!loading && !error && featuredProducts.length === 0 && (
+              <p className="col-span-full text-center text-[#6E5C50] py-8">
+                No products are available yet. Please check back soon!
+              </p>
+            )}
+
+            {!loading && !error &&
+              featuredProducts.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}
           </div>

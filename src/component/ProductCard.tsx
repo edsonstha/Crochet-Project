@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Product } from "../data/Products";
+import { scrollToTop } from "./utils/scrollTop";
 
 export function ProductCard({ product }: { product: Product }) {
   const soldOut = product.available === false;
@@ -8,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
     <Link
       to={`/product/${product.id}`}
       className="group block min-w-0 rounded-xl border border-[#D4C7A9] bg-card p-3 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl "
-    >
+    onClick={()=> scrollToTop(700)}>
       {/* Image wrapper */}
     <div className="relative">
   <img

@@ -8,8 +8,8 @@ import {
   updateProduct,
   deleteProduct,
 } from "../services/productService";
-import { migrateProducts } from "../services/migrateProducts";
 import type { Product } from "../data/Products";
+import { uploadProductImage } from "../services/cloudinaryService";
 
 export function Admin() {
   const navigate = useNavigate();
@@ -25,6 +25,7 @@ export function Admin() {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
   const [form, setForm] = useState({
     name: "",
@@ -52,25 +53,26 @@ export function Admin() {
   useEffect(() => {
     loadProducts();
   }, []);
-  async function handleMigration() {
-    const confirmed = window.confirm(
-      "Upload all sample products to Firestore?",
-    );
+//   async function handleMigration() {
+//     const confirmed = window.confirm(
+//       "Upload all sample products to Firestore?",
+//     );
 
-    if (!confirmed) return;
+//     if (!confirmed) return;
 
-    try {
-      setError("");
-      const count = await migrateProducts();
-      await loadProducts();
-      alert(`${count} products uploaded successfully!`);
-    } catch (error) {
-      console.error(error);
-      setError(
-        error instanceof Error ? error.message : "Failed to upload products.",
-      );
-    }
-  }
+//     try {
+//       setError("");
+//       const count = await migrateProducts();
+//       await loadProducts();
+//       alert(`${count} products uploaded successfully!`);
+//     } catch (error) {
+//       console.error(error);
+//       setError(
+//         error instanceof Error ? error.message : "Failed to upload products.",
+//       );
+//     }
+//   }
+
   async function handleAddProduct(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -78,26 +80,26 @@ export function Admin() {
       setSaving(true);
       setError("");
 
+      // Upload a newly selected image first.
+      // If no new image is selected, keep the existing path or URL.
+      const imageUrl = selectedImage
+        ? await uploadProductImage(selectedImage)
+        : form.src.trim();
+
+      const productData = {
+        ...form,
+        name: form.name.trim(),
+        price: form.price.trim(),
+        category: form.category.trim(),
+        src: imageUrl,
+        sec: form.sec.trim(),
+        description: form.description.trim(),
+      };
+
       if (editingId) {
-        await updateProduct(editingId, {
-          ...form,
-          name: form.name.trim(),
-          price: form.price.trim(),
-          category: form.category.trim(),
-          src: form.src.trim(),
-          sec: form.sec.trim(),
-          description: form.description.trim(),
-        });
+        await updateProduct(editingId, productData);
       } else {
-        await addProduct({
-          ...form,
-          name: form.name.trim(),
-          price: form.price.trim(),
-          category: form.category.trim(),
-          src: form.src.trim(),
-          sec: form.sec.trim(),
-          description: form.description.trim(),
-        });
+        await addProduct(productData);
       }
 
       setForm({
@@ -111,8 +113,10 @@ export function Admin() {
         keyword: [],
       });
 
+      setSelectedImage(null);
       setShowForm(false);
       setEditingId(null);
+
       await loadProducts();
 
       alert(
@@ -122,7 +126,11 @@ export function Admin() {
       );
     } catch (error) {
       console.error(error);
-      setError("Failed to add product. Please try again.");
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Failed to save product. Please try again.",
+      );
     } finally {
       setSaving(false);
     }
@@ -134,12 +142,12 @@ export function Admin() {
         <h1 className="text-3xl font-bold">𝒮𝒽𝓇𝑒𝓈𝓉𝒽𝒶 CROCHET</h1>
         <p className="mt-2">Welcome to your admin dashboard.</p>
 
-        <button
+        {/* <button
           onClick={handleMigration}
           className="mt-6 rounded-xl bg-[#A64B42] px-5 py-3 font-bold text-white"
         >
           Import Sample Products
-        </button>
+        </button> */}
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -152,6 +160,7 @@ export function Admin() {
           <button
             type="button"
             onClick={() => {
+              setSelectedImage(null);
               if (showForm) {
                 setShowForm(false);
                 setEditingId(null);
@@ -278,6 +287,27 @@ export function Admin() {
                   placeholder="/items/product12.png"
                   className="w-full rounded-lg border p-3"
                 />
+
+                <div className="block">
+                  <label
+                    htmlFor="product-image"
+                    className="mb-1 block text-sm font-medium"
+                  >
+                    Upload Product Image
+                  </label>
+                  <input
+                    id="product-image"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(event) =>
+                      setSelectedImage(event.target.files?.[0] ?? null)
+                    }
+                    className="w-full rounded-lg border p-3"
+                  />
+                  <p className="mt-1 text-sm text-gray-500">
+                    JPG, PNG, or WebP. Maximum 5 MB.
+                  </p>
+                </div>
               </label>
 
               <label className="block sm:col-span-2">
@@ -361,6 +391,7 @@ export function Admin() {
                 </p>
                 <button
                   onClick={() => {
+                      setSelectedImage(null);
                     setForm({
                       name: product.name,
                       price: product.price,

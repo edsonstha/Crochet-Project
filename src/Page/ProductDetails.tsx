@@ -1,5 +1,6 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { products } from "../data/Products";
+import { useParams, useNavigate } from "react-router-dom";
+import { getProducts } from "../services/productService";
+import type { Product } from "../data/Products";
 import { Navbar } from "../component/Navbar";
 import { useState, useEffect } from "react";
 import { Footer } from "./Footer";
@@ -7,10 +8,32 @@ import { ProductCard } from "../component/ProductCard";
 
 export default function ProductDetails() {
   const { id } = useParams();
-  const product = products.find((p) => p.id === id);
   const navigate = useNavigate();
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const product = products.find((p) => p.id === id);
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        setError("");
+        const data = await getProducts();
+        setProducts(data);
+      } catch (error) {
+        console.error(error);
+        setError("Unable to load this product. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
   useEffect(() => {
     setActiveIndex(0);
   }, [product?.id]);
@@ -19,23 +42,43 @@ export default function ProductDetails() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2]">
+        <Navbar />
+        <p className="pt-24 text-center">Loading product...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2]">
+        <Navbar />
+        <p className="pt-24 text-center text-red-600">{error}</p>
+      </div>
+    );
+  }
+
   if (!product) {
     return (
       <div className="min-h-screen bg-[#FAF7F2]">
         <Navbar />
-
-        <section className="px-4 sm:px-6 pt-16 pb-16 sm:pt-20 sm:pb-20 text-center">
-          <p className="font-lora text-2xl sm:text-3xl font-black text-[#2B1D1A]">
-            Product Not Found
+        <div className="px-4 pt-24 text-center">
+          <h1 className="text-2xl font-bold text-[#2B1D1A]">
+            Product not found
+          </h1>
+          <p className="mt-2 text-[#6E5C50]">
+            This product may have been removed or the link may be incorrect.
           </p>
-
-          <Link
-            to="/"
-            className="inline-block mt-5 text-sm sm:text-base text-[#A64B42] font-semibold hover:underline"
+          <button
+            onClick={() => navigate("/products")}
+            className="mt-5 rounded-lg bg-[#A64B42] px-5 py-3 font-bold text-white hover:bg-[#8B3D35]"
           >
-            ← Back to Home
-          </Link>
-        </section>
+            Back to Products
+          </button>
+        </div>
+        <Footer />
       </div>
     );
   }
@@ -48,12 +91,21 @@ export default function ProductDetails() {
 
   const getImagePath = (imagePath: string) => {
     if (!imagePath) return "";
+
+    // Cloudinary images are already complete URLs.
+    if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+      return imagePath;
+    }
+
+    // Local images use paths from the public folder.
     return imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
   };
 
   const rawImagePath = product.src ?? "";
   const cleanImagePath = getImagePath(rawImagePath);
-  const fullImageUrl = `${SITE_URL}${cleanImagePath}`;
+  const fullImageUrl = rawImagePath.startsWith("http://") || rawImagePath.startsWith("https://")
+    ? rawImagePath
+    : `${SITE_URL}${cleanImagePath}`;
   const productPageUrl = `${SITE_URL}/product/${product.id}`;
 
   const phone = "9779843114156";

@@ -15,8 +15,13 @@ export function Navbar() {
     <div
       className={`sticky top-0 z-50 flex w-full flex-col gap-2 px-3 py-2 transition-all duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 lg:px-8 ${
         scrolled ? "bg-[#ece8e1] shadow-md" : "bg-transparent"
-      }`}>
-      <Link to="/#home" className="min-w-0 shrink-0">
+      }`}
+    >
+      <Link
+        to="/#home"
+        className="min-w-0 shrink-0"
+        onClick={() => scrollToTop(900)}
+      >
         <div className="flex min-w-0 items-center cursor-pointer group">
           <img
             src="/logo.png"
@@ -25,7 +30,8 @@ export function Navbar() {
       w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14
       object-contain
       transition-transform duration-300
-      group-hover:scale-105"/>
+      group-hover:scale-105"
+          />
 
           <div className="ml-2 flex flex-col justify-center leading-none">
             <p
@@ -37,11 +43,13 @@ export function Navbar() {
         tracking-wide
         text-[#2B1D1A]
         transition-all duration-300
-        group-hover:text-[#A64B42]" >
+        group-hover:text-[#A64B42]"
+            >
               𝒮𝒽𝓇𝑒𝓈𝓉𝒽𝒶
             </p>
 
-            <p className="
+            <p
+              className="
         font-quicksand
         text-[8px] sm:text-[9px]
         font-bold
@@ -49,7 +57,8 @@ export function Navbar() {
         text-[#A64B42]
         mt-1
         ml-0.5"
-              onClick={() => scrollToTop(900)}>
+              onClick={() => scrollToTop(900)}
+            >
               CROCHET
             </p>
           </div>
