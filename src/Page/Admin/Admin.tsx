@@ -90,6 +90,12 @@ export function Admin() {
       setSaving(true);
       setError("");
 
+      if (!selectedImage && !form.src.trim()) {
+        setError("Add an image path or upload a product image.");
+        setSaving(false);
+        return;
+      }
+
       const imageUrl = selectedImage
         ? await uploadProductImage(selectedImage)
         : form.src.trim();
@@ -169,7 +175,11 @@ export function Admin() {
               workspace.
             </p>
           </div>
-          <button type="button" onClick={handleLogout} className="admin-button secondary">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="admin-button secondary"
+          >
             Logout
           </button>
         </header>
@@ -221,8 +231,16 @@ export function Admin() {
             )}
           </div>
 
-          {loading && <p className="admin-message">Loading products...</p>}
-          {error && <p className="admin-error">{error}</p>}
+          {loading && (
+            <p className="admin-message" role="status" aria-live="polite">
+              Loading products...
+            </p>
+          )}
+          {error && (
+            <p className="admin-error" role="alert">
+              {error}
+            </p>
+          )}
           {!loading && !error && products.length === 0 && (
             <p className="admin-message">No products found in Firestore yet.</p>
           )}

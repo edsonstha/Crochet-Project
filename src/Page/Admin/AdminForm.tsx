@@ -79,11 +79,13 @@ export function AdminForm({
         <label className="form-field">
           <span>Image Path *</span>
           <input
-            required
             value={form.src}
             onChange={(event) => onChange("src", event.target.value)}
             placeholder="/items/product12.png"
           />
+          <p className="field-help">
+            Use an existing path, or upload an image below.
+          </p>
         </label>
 
         <label className="form-field full">

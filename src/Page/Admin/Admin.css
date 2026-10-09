@@ -1,14 +1,16 @@
 .admin-page {
+  isolation: isolate;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 5% 0%, rgba(166, 75, 66, 0.14), transparent 30rem),
-    linear-gradient(180deg, #fbf7f1 0%, #efe4d4 100%);
+    radial-gradient(circle at 8% 0%, rgba(166, 75, 66, 0.16), transparent 32rem),
+    radial-gradient(circle at 95% 18%, rgba(213, 159, 107, 0.14), transparent 26rem),
+    linear-gradient(180deg, #fcf9f5 0%, #f0e5d7 100%);
   color: #2b1d1a;
-  padding: clamp(1rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 4vw, 3.5rem) clamp(0.85rem, 3vw, 2.5rem);
 }
 
 .admin-shell {
-  width: min(1180px, 100%);
+  width: min(1240px, 100%);
   margin: 0 auto;
 }
 
@@ -21,16 +23,34 @@
 }
 
 .admin-hero {
+  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 2rem;
   padding: clamp(1.25rem, 4vw, 2.25rem);
   border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.82);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 248, 241, 0.88)),
+    #fff;
+  overflow: hidden;
+}
+
+.admin-hero::after {
+  position: absolute;
+  right: -4rem;
+  bottom: -6rem;
+  width: 14rem;
+  height: 14rem;
+  border: 2rem solid rgba(166, 75, 66, 0.06);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
 }
 
 .admin-hero-content {
+  position: relative;
+  z-index: 1;
   min-width: 0;
 }
 
@@ -87,6 +107,9 @@
 }
 
 .admin-button {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
   min-height: 2.75rem;
   border: 0;
   border-radius: 0.65rem;
@@ -96,6 +119,7 @@
   font: inherit;
   font-weight: 800;
   padding: 0.75rem 1.1rem;
+  white-space: nowrap;
   transition:
     transform 160ms ease,
     box-shadow 160ms ease,
@@ -148,9 +172,22 @@
 }
 
 .stat-card {
+  position: relative;
+  min-height: 7rem;
   border-radius: 1rem;
   background: #fff;
   padding: 1.25rem;
+}
+
+.stat-card::before {
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 2.5rem;
+  height: 0.22rem;
+  border-radius: 0 0 999px 999px;
+  background: #a64b42;
+  content: "";
 }
 
 .stat-label {
@@ -218,6 +255,25 @@
     border-color 160ms ease,
     box-shadow 160ms ease,
     background 160ms ease;
+}
+
+.form-field input[type="file"] {
+  padding: 0.55rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.form-field input[type="file"]::file-selector-button {
+  margin-right: 0.65rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: #f3ebe3;
+  color: #5c4038;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.45rem 0.65rem;
 }
 
 .form-field input:focus,
@@ -402,12 +458,30 @@
 }
 
 @media (max-width: 1024px) {
+  .admin-page {
+    padding-top: 1.5rem;
+  }
+
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
+  .admin-section-header {
+    align-items: flex-start;
+  }
+
+  .admin-stats {
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 680px) {
   .admin-hero,
   .admin-section-header {
     align-items: stretch;
@@ -432,11 +506,15 @@
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 520px) {
   .admin-page {
-    padding: 0.75rem;
+    padding: 0.65rem;
   }
 
   .admin-hero,
@@ -445,8 +523,9 @@
     border-radius: 0.85rem;
   }
 
-  .product-grid {
-    grid-template-columns: 1fr;
+  .admin-hero {
+    gap: 1.35rem;
+    padding: 1.25rem;
   }
 
   .product-card-heading {
@@ -462,5 +541,9 @@
   .product-card-actions .admin-button,
   .admin-form-actions .admin-button {
     width: 100%;
+  }
+
+  .admin-products {
+    margin-top: 2.25rem;
   }
 }
