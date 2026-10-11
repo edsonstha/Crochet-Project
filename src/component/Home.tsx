@@ -1,12 +1,34 @@
+import { useMemo } from "react";
+
 import { Navbar } from "./Navbar";
-import { products } from "../data/Products";
 import { Footer } from "../Page/Footer";
 import { ProductCard } from "./ProductCard";
 import { Link } from "react-router-dom";
 import { scrollToTop } from "./utils/scrollTop";
+import { useProducts } from "../hooks/useProducts";
+import { pickRandom } from "./FilterProduct";
 import "./css/Home.css";
 
+function FeaturedSkeleton() {
+  return (
+    <div className="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
+      {Array.from({ length: 5 }).map((_, index) => (
+        <div
+          key={index}
+          className="h-72 animate-pulse rounded-xl border border-[#D4C7A9] bg-white/50"
+        />
+      ))}
+    </div>
+  );
+}
+
 export function Home() {
+  const { products, loading, error } = useProducts();
+
+  // Pick the featured items once per load so the grid does not reshuffle on
+  // every re-render.
+  const featuredProducts = useMemo(() => pickRandom(products, 5), [products]);
+
   return (
     <div id="home" className="relative">
       <Navbar />
@@ -74,13 +96,24 @@ export function Home() {
             role="list"
             aria-label="Featured products"
           >
-            {products
-              .slice()
-              .sort(() => Math.random() - 0.5)
-              .slice(0, 5)
-              .map((item) => (
+            {loading ? (
+              <FeaturedSkeleton />
+            ) : error ? (
+              <p
+                role="alert"
+                className="sm:col-span-2 lg:col-span-3 rounded-xl border border-red-200 bg-red-50 p-5 text-center font-quicksand text-sm text-red-700"
+              >
+                {error}
+              </p>
+            ) : featuredProducts.length === 0 ? (
+              <p className="sm:col-span-2 lg:col-span-3 text-center font-quicksand text-sm text-[#6E5C50]">
+                No products have been published yet. Check back soon!
+              </p>
+            ) : (
+              featuredProducts.map((item) => (
                 <ProductCard key={item.id} product={item} />
-              ))}
+              ))
+            )}
           </div>
 
           {/* View All CTA */}

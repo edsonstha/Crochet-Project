@@ -1,3 +1,4 @@
+import type { Timestamp } from "firebase/firestore";
 
 export type Product = {
   id: string;
@@ -9,7 +10,16 @@ export type Product = {
   description: string;
   available: boolean;
   keyword: string[];
+  /** Cloudinary public ID of the main image when uploaded through the admin. */
+  imagePath?: string;
+  /** Cloudinary public ID of the secondary image when uploaded through the admin. */
+  secImagePath?: string;
+  createdAt?: Timestamp | null;
+  updatedAt?: Timestamp | null;
 };
+
+/** Shape used when creating or updating a product document. */
+export type ProductInput = Omit<Product, "id" | "createdAt" | "updatedAt">;
 export const products: Product[] = [
   {
     id: "1",

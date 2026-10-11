@@ -1,23 +1,200 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { products } from "../data/Products";
 import { Navbar } from "../component/Navbar";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { Footer } from "./Footer";
 import { ProductCard } from "../component/ProductCard";
+import { getProductById, getRelatedProducts } from "../services/productService";
+import type { Product } from "../data/Products";
+
+/** Cloudinary/Firebase download URLs are used as-is; legacy paths get a leading slash. */
+function getImagePath(imagePath?: string): string {
+  if (!imagePath) return "";
+  if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+    return imagePath;
+  }
+
+  return imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
+}
+
+/** Check if a string looks like a valid image URL or path. */
+function isValidImagePath(path: string): boolean {
+  const trimmed = path.trim();
+  if (!trimmed) return false;
+
+  // Accept absolute URLs
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return true;
+  }
+
+  // Accept absolute paths starting with /
+  if (trimmed.startsWith("/")) {
+    return true;
+  }
+
+  // Reject anything else (e.g., "N/A", "none", relative paths without /)
+  return false;
+}
+
+const SITE_URL = "https://shrestha-crochet.vercel.app";
+const PHONE = "9779843114156";
 
 export default function ProductDetails() {
   const { id } = useParams();
-  const product = products.find((p) => p.id === id);
   const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(0);
+  // Track image load errors per-index instead of globally
+  const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
+
+  const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(() => Boolean(id));
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    if (!id) return;
+
+    let active = true;
+
+    async function loadProduct(productId: string) {
+      setLoading(true);
+      setError("");
+
+      try {
+        const found = await getProductById(productId);
+
+        if (!active) return;
+
+        setProduct(found);
+
+        if (found) {
+          try {
+            const related = await getRelatedProducts(found.category, found.id);
+            if (active) setRelatedProducts(related);
+          } catch (relatedError) {
+            console.error("[productDetails] related products failed:", relatedError);
+            if (active) setRelatedProducts([]);
+          }
+        } else {
+          setRelatedProducts([]);
+        }
+      } catch (loadError) {
+        console.error("[productDetails] failed to load product:", loadError);
+
+        if (!active) return;
+
+        setProduct(null);
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Unable to load this product. Please try again.",
+        );
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadProduct(id);
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  // Build a cleaned, deduplicated array of valid image paths.
+  // Recomputed whenever product changes.
+  const images = useMemo((): string[] => {
+    if (!product) return [];
+
+    const candidates = [product.src, product.sec]
+      .filter((p): p is string => Boolean(p))
+      .filter((p) => isValidImagePath(p));
+
+    // Deduplicate while preserving order
+    return [...new Set(candidates)];
+  }, [product?.src, product?.sec]);
+
+  // Reset active index when product or its image list changes.
+  useEffect(() => {
     setActiveIndex(0);
-  }, [product?.id]);
+    setImageErrors(new Set());
+  }, [product?.id, images.length]);
+
+  // Clamp activeIndex to valid range whenever images changes.
+  useEffect(() => {
+    if (images.length > 0 && activeIndex >= images.length) {
+      setActiveIndex(images.length - 1);
+    }
+  }, [images.length, activeIndex]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
+
+  // Navigation callbacks (defined before early returns to satisfy hooks rules)
+  const prev = useCallback(
+    () => setActiveIndex((i) => (i - 1 + images.length) % images.length),
+    [images.length],
+  );
+
+  const next = useCallback(
+    () => setActiveIndex((i) => (i + 1) % images.length),
+    [images.length],
+  );
+
+  const handleMainImageError = useCallback(
+    (index: number) => {
+      setImageErrors((prev) => new Set(prev).add(index));
+    },
+    [],
+  );
+
+  const handleThumbnailError = useCallback(
+    (index: number) => {
+      setImageErrors((prev) => new Set(prev).add(index));
+    },
+    [],
+  );
+
+  const soldOut = product?.available === false;
+
+  // Current image is valid if it exists and hasn't errored
+  const currentImageValid = images.length > 0 && !imageErrors.has(activeIndex);
+
+  // Early returns for loading/error states (after all hooks)
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2]">
+        <Navbar />
+        <section className="px-4 pt-16 pb-16 text-center sm:pt-20 sm:pb-20">
+          <p className="font-quicksand text-sm text-[#6E5C50]">
+            Loading product...
+          </p>
+        </section>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2]">
+        <Navbar />
+        <section className="px-4 pt-16 pb-16 text-center sm:pt-20 sm:pb-20">
+          <p className="font-lora text-2xl font-black text-[#2B1D1A] sm:text-3xl">
+            Something went wrong
+          </p>
+          <p className="mx-auto mt-3 max-w-md font-quicksand text-sm text-[#6E5C50]">
+            {error}
+          </p>
+          <Link
+            to="/products"
+            className="mt-5 inline-block text-sm text-[#A64B42] font-semibold hover:underline"
+          >
+            ← Browse all products
+          </Link>
+        </section>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -40,24 +217,12 @@ export default function ProductDetails() {
     );
   }
 
-  const relatedProducts = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
-
-  const SITE_URL = "https://shrestha-crochet.vercel.app";
-
-  const getImagePath = (imagePath: string) => {
-    if (!imagePath) return "";
-    return imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
-  };
-
-  const rawImagePath = product.src ?? "";
-  const cleanImagePath = getImagePath(rawImagePath);
-  const fullImageUrl = `${SITE_URL}${cleanImagePath}`;
+  // WhatsApp order link (uses primary product image)
+  const primaryImageUrl = getImagePath(product.src);
+  const fullImageUrl = primaryImageUrl.startsWith("http")
+    ? primaryImageUrl
+    : `${SITE_URL}${primaryImageUrl}`;
   const productPageUrl = `${SITE_URL}/product/${product.id}`;
-
-  const phone = "9779843114156";
-
   const orderMessage = `Hello! 👋 I would like to place an order.
 
 *Product:* ${product.name}
@@ -68,20 +233,7 @@ export default function ProductDetails() {
 *Product Image:* ${fullImageUrl}
 
 Please let me know if this product is available. Thank you! 😊`;
-
-  const encodedMsg = encodeURIComponent(orderMessage);
-  const whatsappUrl = `https://wa.me/${phone}?text=${encodedMsg}`;
-
-  const images: string[] = [product.src ?? "", product.sec ?? ""].filter(
-    Boolean,
-  );
-
-  const prev = () =>
-    setActiveIndex((i) => (i - 1 + images.length) % images.length);
-
-  const next = () => setActiveIndex((i) => (i + 1) % images.length);
-
-  const soldOut = product.available === false;
+  const whatsappUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(orderMessage)}`;
 
   return (
     <div className="min-h-screen text-[#2B1D1A]">
@@ -126,17 +278,26 @@ Please let me know if this product is available. Thank you! 😊`;
                   bg-[#F1ECE5]
                   border border-[#E6DED2]"
               >
-                <img
-                  src={getImagePath(images[activeIndex])}
-                  alt={product.name}
-                  className="w-full
-                    h-[240px] min-[370px]:h-[290px]
-                    sm:h-[390px] md:h-[460px]
-                    lg:h-[480px] xl:h-[500px]
-                    object-cover
-                    transition-transform duration-700
-                    hover:scale-105"
-                />
+                {!currentImageValid ? (
+                  <div className="flex h-[240px] w-full items-center justify-center min-[370px]:h-[290px] sm:h-[390px] md:h-[460px] lg:h-[480px] xl:h-[500px]">
+                    <p className="font-quicksand text-sm text-[#8A7A70]">
+                      Image unavailable
+                    </p>
+                  </div>
+                ) : (
+                  <img
+                    src={getImagePath(images[activeIndex])}
+                    alt={product.name}
+                    onError={() => handleMainImageError(activeIndex)}
+                    className="w-full
+                      h-[240px] min-[370px]:h-[290px]
+                      sm:h-[390px] md:h-[460px]
+                      lg:h-[480px] xl:h-[500px]
+                      object-cover
+                      transition-transform duration-700
+                      hover:scale-105"
+                  />
+                )}
 
                 {images.length > 1 && (
                   <div
@@ -199,13 +360,17 @@ Please let me know if this product is available. Thank you! 😊`;
                       <button
                         key={i}
                         onClick={() => setActiveIndex(i)}
+                        disabled={imageErrors.has(i)}
                         className={`h-1.5 sm:h-2 rounded-full cursor-pointer
                           transition-all duration-300 ${
                             activeIndex === i
                               ? "w-5 sm:w-6 bg-white"
-                              : "w-1.5 sm:w-2 bg-white/60 hover:bg-white"
+                              : imageErrors.has(i)
+                                ? "w-1.5 sm:w-2 bg-gray-300 cursor-not-allowed"
+                                : "w-1.5 sm:w-2 bg-white/60 hover:bg-white"
                           }`}
                         aria-label={`Go to image ${i + 1}`}
+                        aria-disabled={imageErrors.has(i)}
                       />
                     ))}
                   </div>
@@ -218,17 +383,22 @@ Please let me know if this product is available. Thank you! 😊`;
                     <button
                       key={img}
                       onClick={() => setActiveIndex(i)}
+                      disabled={imageErrors.has(i)}
                       className={`shrink-0 rounded-lg sm:rounded-xl overflow-hidden
                         border-2 transition-all duration-200
                         ${
                           activeIndex === i
                             ? "border-[#A64B42] shadow-md scale-105"
-                            : "border-transparent hover:border-[#D4C7A9]"
+                            : imageErrors.has(i)
+                              ? "border-gray-300 opacity-40 cursor-not-allowed"
+                              : "border-transparent hover:border-[#D4C7A9]"
                         }`}
+                      aria-disabled={imageErrors.has(i)}
                     >
                       <img
                         src={getImagePath(img)}
                         alt={`${product.name} ${i + 1}`}
+                        onError={() => handleThumbnailError(i)}
                         className="h-14 w-14 min-[390px]:h-16 min-[390px]:w-16
                           sm:h-18 sm:w-18 md:h-20 md:w-20
                           object-cover cursor-pointer"

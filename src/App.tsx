@@ -9,9 +9,30 @@ import Products from "./Page/Products";
 import { NotFound } from "./Page/NotFound";
 import { Admin } from "./Page/Admin";
 import { ProtectedRoute } from "./component/ProtectedRoute";
+import { firebaseConfigError } from "./firebase";
 import "./App.css";
 
+function FirebaseSetupNotice() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#FAF7F2] px-6 text-center">
+      <h1 className="font-lora text-2xl font-bold text-[#2B1D1A]">
+        Firebase is not configured
+      </h1>
+
+      <p className="max-w-lg font-quicksand text-sm text-[#6E5C50]">
+        {firebaseConfigError}. Copy <code>.env.example</code> to{" "}
+        <code>.env.local</code>, fill in the values from the Firebase console
+        (Project settings → General → Your apps), then restart the dev server.
+      </p>
+    </main>
+  );
+}
+
 function App() {
+  if (firebaseConfigError) {
+    return <FirebaseSetupNotice />;
+  }
+
   return (
     <>
       <Routes>

@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Local env files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Never commit service-account credentials used for admin scripts
+serviceAccountKey.json
+*service-account*.json
+scripts/serviceAccount*.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +32,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+

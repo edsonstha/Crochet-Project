@@ -1,14 +1,109 @@
-import { products } from "../data/Products";
-import type { Filters } from "../Page/Products";
+import type { Product } from "../data/Products";
+
+export type Filters = {
+  category: string;
+  search: string;
+  inStockOnly: boolean;
+  maxPrice: number;
+  sortBy: string;
+};
+
+export const DEFAULT_FILTERS: Filters = {
+  category: "All",
+  search: "",
+  inStockOnly: false,
+  maxPrice: 2500,
+  sortBy: "featured",
+};
+
+export function normalizeFilters(value: unknown): Filters {
+  if (!value || typeof value !== "object") return DEFAULT_FILTERS;
+
+  const saved = value as Partial<Filters>;
+
+  return {
+    category:
+      typeof saved.category === "string"
+        ? saved.category
+        : DEFAULT_FILTERS.category,
+    search:
+      typeof saved.search === "string" ? saved.search : DEFAULT_FILTERS.search,
+    inStockOnly:
+      typeof saved.inStockOnly === "boolean"
+        ? saved.inStockOnly
+        : DEFAULT_FILTERS.inStockOnly,
+    maxPrice:
+      typeof saved.maxPrice === "number" &&
+      Number.isFinite(saved.maxPrice) &&
+      saved.maxPrice >= 0
+        ? saved.maxPrice
+        : DEFAULT_FILTERS.maxPrice,
+    sortBy:
+      typeof saved.sortBy === "string" ? saved.sortBy : DEFAULT_FILTERS.sortBy,
+  };
+}
+
+export function getCategories(products: Product[]): string[] {
+  return [
+    "All",
+    ...Array.from(new Set(products.map((product) => product.category))),
+  ];
+}
+
+function toPrice(value: string): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function matchesSearch(product: Product, search: string): boolean {
+  const needle = search.trim().toLowerCase();
+
+  if (!needle) return true;
+
+  return (
+    product.name.toLowerCase().includes(needle) ||
+    product.description.toLowerCase().includes(needle) ||
+    product.keyword.some((word) => word.toLowerCase().includes(needle))
+  );
+}
+
+export function filterProducts(
+  products: Product[],
+  filters: Filters,
+): Product[] {
+  return products
+    .filter(
+      (product) =>
+        filters.category === "All" || product.category === filters.category,
+    )
+    .filter((product) => !filters.inStockOnly || product.available)
+    .filter((product) => toPrice(product.price) <= filters.maxPrice)
+    .filter((product) => matchesSearch(product, filters.search))
+    .sort((a, b) => {
+      switch (filters.sortBy) {
+        case "price-asc":
+          return toPrice(a.price) - toPrice(b.price);
+        case "price-desc":
+          return toPrice(b.price) - toPrice(a.price);
+        case "name-asc":
+          return a.name.localeCompare(b.name);
+        default:
+          return 0;
+      }
+    });
+}
+
+export function pickRandom(products: Product[], count: number): Product[] {
+  return [...products].sort(() => Math.random() - 0.5).slice(0, count);
+}
 
 type Props = {
   filters: Filters;
   setFilters: (f: Filters) => void;
   filtered: number;
+  categories: string[];
 };
-export function FilterProduct({ filters, setFilters, filtered }: Props) {
-  const categories = ["All", ...new Set(products.map((p) => p.category))];
-
+export function FilterProduct({ filters, setFilters, filtered, categories }: Props) {
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) =>
     setFilters({ ...filters, [key]: value });
 

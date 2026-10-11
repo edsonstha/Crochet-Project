@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Product catalogue: anyone (including signed-out visitors) may read the
+    // published products, only administrators may write them.
+    match /products/{productId} {
+      allow read: if true;
+
+      allow create, update, delete: if request.auth != null
+        && request.auth.token.admin == true;
+    }
+
+    // Everything else is closed. Admin rights come from the `admin` custom
+    // claim on the Firebase ID token (set with the Admin SDK), never from a
+    // document a client could write to.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

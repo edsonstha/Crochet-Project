@@ -1,48 +1,38 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { ProductCard } from "../component/ProductCard";
 import { Navbar } from "../component/Navbar";
 import { Footer } from "./Footer";
-import { FilterProduct } from "./../component/FilterProduct";
+import {
+  DEFAULT_FILTERS,
+  FilterProduct,
+  filterProducts,
+  getCategories,
+  normalizeFilters,
+  type Filters,
+} from "../component/FilterProduct";
 import { useLocation } from "react-router-dom";
-import { getProducts } from "../services/productService";
-import type { Product } from "../data/Products";
+import { useProducts } from "../hooks/useProducts";
 
-export type Filters = {
-  category: string;
-  search: string;
-  inStockOnly: boolean;
-  maxPrice: number;
-  sortBy: string;
-};
+const FILTERS_STORAGE_KEY = "productFilter";
 
-const DEFAULT_FILTERS: Filters = {
-  category: "All",
-  search: "",
-  inStockOnly: false,
-  maxPrice: 2500,
-  sortBy: "featured",
-};
+function readSavedFilters(): Filters {
+  if (typeof window === "undefined") return DEFAULT_FILTERS;
+
+  const saved = window.localStorage.getItem(FILTERS_STORAGE_KEY);
+
+  if (!saved) return DEFAULT_FILTERS;
+
+  try {
+    return normalizeFilters(JSON.parse(saved));
+  } catch (error) {
+    console.error("Failed to parse saved filters:", error);
+    return DEFAULT_FILTERS;
+  }
+}
 
 export default function Products() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const { products, loading, error } = useProducts();
 
-  useEffect(() => {
-    async function loadProducts() {
-      try {
-        const data = await getProducts();
-        setProducts(data);
-      } catch (err) {
-        console.error(err);
-        setError("Unable to load products. Please try again.");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadProducts();
-  }, []);
   const location = useLocation();
 
   useEffect(() => {
@@ -51,43 +41,15 @@ export default function Products() {
     }
   }, [location.state]);
 
-  // Load filters from localStorage, fall back to defaults
-  const [filters, setFilters] = useState<Filters>(() => {
-    const saved = localStorage.getItem("productFilter");
-    if (!saved) return DEFAULT_FILTERS;
+  const categories = useMemo(() => getCategories(products), [products]);
 
-    try {
-      return { ...DEFAULT_FILTERS, ...JSON.parse(saved) };
-    } catch (error) {
-      console.error("Failed to parse saved filters:", error);
-      return DEFAULT_FILTERS;
-    }
-  });
+  const [filters, setFilters] = useState<Filters>(readSavedFilters);
 
-  // Persist filters to localStorage on change
+  const filtered = useMemo(() => filterProducts(products, filters), [products, filters]);
+
   useEffect(() => {
-    localStorage.setItem("productFilter", JSON.stringify(filters));
+    localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters));
   }, [filters]);
-
-  const filtered = products
-    .filter(
-      (p) => filters.category === "All" || p.category === filters.category,
-    )
-    .filter((p) => !filters.inStockOnly || p.available)
-    .filter((p) => Number(p.price) <= filters.maxPrice)
-    .filter(
-      (p) =>
-        p.name.toLowerCase().includes(filters.search.toLowerCase()) ||
-        p.description.toLowerCase().includes(filters.search.toLowerCase()),
-    )
-    .sort((a, b) => {
-      if (filters.sortBy === "price-asc")
-        return Number(a.price) - Number(b.price);
-      if (filters.sortBy === "price-desc")
-        return Number(b.price) - Number(a.price);
-      if (filters.sortBy === "name-asc") return a.name.localeCompare(b.name);
-      return 0;
-    });
 
   return (
     <>
@@ -113,14 +75,29 @@ export default function Products() {
           filters={filters}
           setFilters={setFilters}
           filtered={filtered.length}
+          categories={categories}
         />
         <div className="grid min-w-0 flex-1 grid-cols-2 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {loading ? (
-            <p>Loading products...</p>
+            <div className="col-span-2 grid grid-cols-2 gap-5 sm:col-span-2 xl:col-span-3 xl:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="h-72 animate-pulse rounded-xl border border-[#D4C7A9] bg-white/50"
+                />
+              ))}
+            </div>
           ) : error ? (
-            <p className="text-red-600">{error}</p>
+            <p
+              role="alert"
+              className="col-span-2 rounded-xl border border-red-200 bg-red-50 p-5 text-red-700 sm:col-span-2 xl:col-span-3"
+            >
+              {error}
+            </p>
           ) : filtered.length === 0 ? (
-            <p>No products found.</p>
+            <p className="col-span-2 sm:col-span-2 xl:col-span-3">
+              No products found.
+            </p>
           ) : (
             filtered.map((item) => <ProductCard key={item.id} product={item} />)
           )}

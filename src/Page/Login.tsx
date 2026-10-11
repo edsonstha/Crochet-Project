@@ -1,8 +1,33 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Navbar } from "./../component/Navbar";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "../firebase";
+import { useAuth } from "../contexts/AuthContext";
+
+function describeAuthError(error: unknown): string {
+  const code =
+    typeof error === "object" && error !== null && "code" in error
+      ? String((error as { code?: unknown }).code)
+      : "";
+
+  switch (code) {
+    case "auth/invalid-email":
+      return "That email address is not valid.";
+    case "auth/user-disabled":
+      return "This account has been disabled. Contact the shop owner.";
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Incorrect email or password. Please try again.";
+    case "auth/too-many-requests":
+      return "Too many failed attempts. Wait a few minutes and try again.";
+    case "auth/network-request-failed":
+      return "Network error. Check your connection and try again.";
+    default:
+      return "Login failed. Please check your email and password.";
+  }
+}
 
 export function Login() {
   const [toggle, setToggle] = useState(false);
@@ -12,16 +37,37 @@ export function Login() {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const { refreshClaims } = useAuth();
+
+  const redirectTo =
+    (location.state as { from?: string } | null)?.from ?? "/admin";
+
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
     setLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      navigate("/admin");
-    } catch {
-      setError("Login failed. Please check your email and password.");
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+
+      // Force an ID token refresh so a custom claim granted by the admin script
+      // is visible immediately, then verify it before entering the dashboard.
+      const tokenResult = await credential.user.getIdTokenResult(true);
+
+      if (tokenResult.claims.admin !== true) {
+        await signOut(auth);
+        setError(
+          "This account does not have admin access. Ask the shop owner to grant the admin claim.",
+        );
+        return;
+      }
+
+      await refreshClaims();
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      console.error("[login] sign in failed:", err);
+      setError(describeAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -48,6 +94,7 @@ export function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                autoComplete="email"
                 className="border-b-2 border-[#a89c88] bg-transparent px-1 py-2 text-base text-[#2B1D1A] placeholder-[#8A7A70] outline-none transition-colors focus:border-[#A64B42]"
                 placeholder="Enter your email"
               />
@@ -63,6 +110,7 @@ export function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
+                  autoComplete="current-password"
                   className="w-full border-b-2 border-[#a89c88] bg-transparent px-1 py-2 pr-12 text-base text-[#2B1D1A] placeholder-[#8A7A70] outline-none transition-colors focus:border-[#A64B42]"
                   placeholder="Enter your password"
                 />
@@ -97,7 +145,7 @@ export function Login() {
             {/* Submit */}
             <button
               type="submit"
-              className="mt-2 w-full rounded-xl bg-[#A64B42] px-6 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8B3D35] hover:shadow-lg cursor-pointer"
+              className="mt-2 w-full rounded-xl bg-[#A64B42] px-6 py-3 text-base font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8B3D35] hover:shadow-lg cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
               disabled={loading}
             >
               {loading ? "Logging in..." : "Login →"}
@@ -105,12 +153,12 @@ export function Login() {
 
             {/* Signup link */}
             <p className="text-center text-sm text-[#6E5C50]">
-              Don't have an account?{" "}
+              Need admin access?{" "}
               <Link
                 to="/signup"
                 className="font-semibold text-[#A64B42] hover:underline"
               >
-                Sign Up
+                Request an account
               </Link>
             </p>
           </form>
