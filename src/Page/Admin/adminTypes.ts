@@ -26,6 +26,7 @@ export type ProductFormProps = {
   image: ImageSlotValue;
   imageSec: ImageSlotValue;
   saving: boolean;
+  categories?: string[];
   onChange: (values: ProductFormValues) => void;
   onImageChange: (value: ImageSlotValue) => void;
   onSecondaryImageChange: (value: ImageSlotValue) => void;

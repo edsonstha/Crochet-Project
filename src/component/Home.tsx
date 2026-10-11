@@ -25,8 +25,6 @@ function FeaturedSkeleton() {
 export function Home() {
   const { products, loading, error } = useProducts();
 
-  // Pick the featured items once per load so the grid does not reshuffle on
-  // every re-render.
   const featuredProducts = useMemo(() => pickRandom(products, 5), [products]);
 
   return (

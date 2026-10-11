@@ -11,12 +11,13 @@ export function ProductForm({
   image,
   imageSec,
   saving,
+  categories = CATEGORIES,
   onChange,
   onImageChange,
   onSecondaryImageChange,
   onSubmit,
   onCancel,
-}: ProductFormProps) {
+}: ProductFormProps & { categories?: string[] }) {
   const updateField =
     (field: keyof typeof form) =>
     (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -50,7 +51,7 @@ export function ProductForm({
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Category *</span>
           <select value={form.category} onChange={updateField("category")} className="w-full rounded-lg border p-3">
-            {CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
+            {categories.map((category) => <option key={category} value={category}>{category}</option>)}
           </select>
         </label>
         <label className="block">

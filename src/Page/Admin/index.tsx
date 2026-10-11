@@ -7,6 +7,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import type { Product } from "../../data/Products";
 import { addProduct, deleteProduct, getProducts, updateProduct, updateProductStock } from "../../services/productService";
 import { migrateProducts } from "../../services/migrateProducts";
+import { getCategories } from "../../component/FilterProduct";
 import { AdminUI } from "./AdminUI";
 import { CATEGORIES, EMPTY_FORM, EMPTY_IMAGE, keywordsFromText, randomDraftId } from "./adminConstants";
 import type { Notice, ProductFormValues } from "./adminTypes";
@@ -28,6 +29,12 @@ export function Admin() {
   const [image, setImage] = useState<ImageSlotValue>(EMPTY_IMAGE);
   const [imageSec, setImageSec] = useState<ImageSlotValue>(EMPTY_IMAGE);
   const [draftId] = useState(randomDraftId);
+
+  const categories = useMemo(() => {
+    // Dynamic categories from existing products combined with base categories
+    const fromProducts = getCategories(products).filter((c) => c !== "All");
+    return Array.from(new Set([...CATEGORIES, ...fromProducts]));
+  }, [products]);
 
   const loadProducts = useCallback(async () => {
     try {
@@ -66,7 +73,7 @@ export function Admin() {
     setForm({
       name: product.name,
       price: product.price,
-      category: CATEGORIES.includes(product.category) ? product.category : CATEGORIES[CATEGORIES.length - 1],
+      category: categories.includes(product.category) ? product.category : product.category || categories[0],
       description: product.description,
       available: product.available,
       keywordText: (product.keyword ?? []).join(", "),
@@ -182,6 +189,7 @@ export function Admin() {
           products={products}
           loading={loading}
           busyProductId={busyProductId}
+          categories={categories}
           productForm={{
             editingId,
             draftId,
@@ -189,6 +197,7 @@ export function Admin() {
             image,
             imageSec,
             saving,
+            categories,
             onChange: setForm,
             onImageChange: setImage,
             onSecondaryImageChange: setImageSec,
