@@ -136,11 +136,11 @@ export function Footer() {
 
       {/* COPYRIGHT */}
       <div className="mx-auto mt-7 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-border pt-4 text-center md:flex-row">
-        <p className="font-quicksand text-xs md:text-sm text-text-soft">
+        <p className="font-quicksand text-xs sm:text-sm text-text-soft">
           © {year} Shrestha Crochet. All rights reserved.
         </p>
 
-        <p className="font-quicksand text-xs md:text-sm text-text-soft">
+        <p className="font-quicksand text-xs sm:text-sm text-text-soft">
           Made with 🧶 &amp; ❤
         </p>
       </div>

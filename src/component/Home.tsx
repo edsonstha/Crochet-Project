@@ -33,12 +33,11 @@ export function Home() {
     <div id="home" className="relative">
       <Navbar />
 
-      {/* Background decorative image */}
       <img
         src="/bg-image.png"
         alt="bag image"
         width={900}
-        className="absolute top-15 right-4 pointer-events-none"
+        className="hidden md:block absolute top-15 right-4 pointer-events-none"
       />
 
       {/* HERO SECTION */}

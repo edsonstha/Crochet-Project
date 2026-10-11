@@ -19,10 +19,11 @@
 }
 
 .list {
-    @apply px-2.5 py-2 sm:p-3 lg:p-4 text-[#2B1D1A] text-sm sm:text-base lg:text-[20px] mt-0 sm:mt-1.5 font-serif font-normal
-           relative cursor-pointer
+    @apply px-3 py-1.5 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 text-[#2B1D1A] text-sm sm:text-base lg:text-[18px] font-serif font-medium
+           relative cursor-pointer inline-flex items-center justify-center min-h-[38px]
+           transition-colors duration-200
            hover:text-[#A64B42]
-           after:content-[''] after:absolute after:left-2.5 after:right-2.5 sm:after:left-3 sm:after:right-3 lg:after:left-4 lg:after:right-4 after:bottom-1.5 sm:after:bottom-3 lg:after:bottom-4
-           after:h-px after:bg-[#A64B42] after:w-0
-           hover:after:w-[calc(100%-2rem)] after:transition-all after:duration-500;
+           after:content-[''] after:absolute after:left-3 after:right-3 lg:after:left-4 lg:after:right-4 after:bottom-1
+           after:h-[2px] after:bg-[#A64B42] after:w-0
+           hover:after:w-[calc(100%-1.5rem)] after:transition-all after:duration-300;
 }

@@ -70,22 +70,22 @@ export function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-linear-to-b from-body to-surface-alt px-5 py-16 sm:px-6 sm:py-20">
-        <h2 className="text-center font-lora text-2xl sm:text-3xl font-black text-text mb-10 sm:mb-12">
+      <section className="bg-linear-to-b from-body to-surface-alt px-4 py-12 sm:px-6 sm:py-16 md:py-20">
+        <h2 className="text-center font-lora text-2xl sm:text-3xl font-black text-text mb-8 sm:mb-12">
           What Makes Us Different
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
           {values.map((v) => (
             <div
               key={v.title}
-              className="bg-card rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
+              className="bg-card rounded-2xl p-5 sm:p-6 border border-[#D4C7A9]/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-center"
             >
-              <span className="text-4xl">{v.emoji}</span>
-              <h3 className="font-lora font-bold text-lg text-text mt-3">
+              <span className="text-3xl sm:text-4xl">{v.emoji}</span>
+              <h3 className="font-lora font-bold text-base sm:text-lg text-text mt-3">
                 {v.title}
               </h3>
-              <p className="font-quicksand text-sm text-text-muted mt-2 leading-relaxed">
+              <p className="font-quicksand text-xs sm:text-sm text-text-muted mt-2 leading-relaxed">
                 {v.text}
               </p>
             </div>
@@ -94,11 +94,11 @@ export function About() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 pb-20 text-center sm:px-6 sm:pb-28">
+      <section className="px-4 pb-16 pt-4 text-center sm:px-6 sm:pb-24">
         <h2 className="font-lora text-2xl sm:text-3xl font-black text-text">
           Have something in mind?
         </h2>
-        <p className="font-quicksand text-text-muted mt-3">
+        <p className="font-quicksand text-xs sm:text-sm md:text-base text-text-muted mt-2 sm:mt-3 max-w-md mx-auto">
           We love custom orders — a specific color, size, or a one-of-a-kind
           piece just for you.
         </p>
@@ -106,7 +106,7 @@ export function About() {
           href="https://wa.me/9779843114156"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block mt-8 rounded-xl bg-[#A64B42] px-6 py-3 text-base font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#8B3D35] sm:px-8 sm:text-lg"
+          className="inline-flex items-center justify-center gap-2 mt-6 sm:mt-8 rounded-xl bg-[#A64B42] px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-[#8B3D35] hover:shadow-lg active:scale-[0.98]"
         >
           Chat on WhatsApp →
         </a>

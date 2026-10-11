@@ -44,28 +44,28 @@ export function Social() {
     <div className="relative min-h-screen bg-body">
       <Navbar />
 
-      <section className="bg-linear-to-b from-body via-surface-alt to-body px-5 pt-10 pb-20 sm:px-6 md:px-10 md:pb-24 lg:px-20">
+      <section className="bg-linear-to-b from-body via-surface-alt to-body px-4 pt-8 pb-16 sm:px-6 md:px-10 md:pb-24 lg:px-20">
         
         {/* HEADER */}
-        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <p className="font-quicksand text-xs font-bold tracking-[0.2em] uppercase text-[#A64B42] mb-4 sm:tracking-[0.35em]">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+          <p className="font-quicksand text-xs font-bold tracking-[0.2em] uppercase text-[#A64B42] mb-3 sm:mb-4 sm:tracking-[0.35em]">
             ✦ Stay Connected ✦
           </p>
 
-          <h1 className="font-lora text-3xl font-bold text-text md:text-5xl">
+          <h1 className="font-lora text-2xl sm:text-4xl font-bold text-text md:text-5xl">
             Let's Connect
           </h1>
 
-          <div className="w-16 h-0.5 bg-[#A64B42] mx-auto mt-5 mb-5 rounded-full" />
+          <div className="w-12 sm:w-16 h-0.5 bg-[#A64B42] mx-auto mt-4 sm:mt-5 mb-4 sm:mb-5 rounded-full" />
 
-          <p className="font-quicksand text-sm md:text-base text-text-muted leading-relaxed">
+          <p className="font-quicksand text-xs sm:text-sm md:text-base text-text-muted leading-relaxed max-w-lg mx-auto">
             Follow our handmade journey, discover new creations,
             and stay connected with Shrestha Crochet. 🧶
           </p>
         </div>
 
         {/* SOCIAL CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
           {socials.map((s) => (
             <a
               key={s.name}

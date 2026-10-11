@@ -76,12 +76,12 @@ export function Login() {
   return (
     <>
       <Navbar />
-      <section className="flex mt-30 items-center justify-center px-4">
-        <div className="w-full max-w-md rounded-2xl bg-[#dbd3c7] p-8 shadow-lg">
+      <section className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-8 sm:py-16">
+        <div className="w-full max-w-md rounded-2xl bg-card border border-[#D4C7A9] p-6 sm:p-8 shadow-md">
           {/* Header */}
-          <div className="mb-8 text-center">
-            <h2 className="text-3xl font-bold text-[#2B1D1A]">Login To</h2>
-            <h3 className="text-2xl text-[#2B1D1A]/70">Your Account</h3>
+          <div className="mb-6 sm:mb-8 text-center">
+            <h1 className="text-2xl sm:text-3xl font-bold font-lora text-[#2B1D1A]">Login To</h1>
+            <h2 className="text-xl sm:text-2xl font-quicksand text-[#2B1D1A]/70 mt-1">Your Account</h2>
           </div>
 
           {/* Form */}

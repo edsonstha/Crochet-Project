@@ -265,12 +265,12 @@ Please let me know if this product is available. Thank you! 😊`;
 
           <div
             className="grid grid-cols-1 lg:grid-cols-2
-              gap-6 sm:gap-8 lg:gap-12 xl:gap-16
-              bg-[#d3cbbd]
+              gap-5 sm:gap-8 lg:gap-12 xl:gap-16
+              bg-card
               rounded-2xl sm:rounded-3xl
-              p-3 sm:p-5 md:p-7 lg:p-10
-              border border-[#E6DED2]
-              shadow-[0_15px_50px_rgba(67,45,35,0.08)]"
+              p-3.5 sm:p-6 md:p-8 lg:p-10
+              border border-[#D4C7A9]
+              shadow-[0_12px_36px_rgba(43,29,26,0.06)]"
           >
             <div>
               <div
