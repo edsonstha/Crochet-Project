@@ -285,6 +285,7 @@
   .admin-actions button {
     flex: 1 1 calc(50% - 0.5rem);
     padding-inline: 0.75rem;
+    min-height: 44px;
   }
 
   .admin-actions button:last-child {
@@ -297,6 +298,7 @@
 
   .admin-toolbar > button {
     width: 100%;
+    min-height: 44px;
   }
 
   .admin-stats {
@@ -304,7 +306,7 @@
   }
 
   .admin-stat {
-    min-height: 5.7rem;
+    min-height: 5.2rem;
   }
 
   .admin-section-heading {
@@ -335,6 +337,7 @@
   .admin-section-heading {
     align-items: flex-start;
     flex-direction: column;
+    gap: 0.5rem;
   }
 
   .admin-product-grid {
@@ -344,26 +347,42 @@
   .admin-product-image {
     height: 12rem;
   }
+
+  .admin-form-actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-form-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .admin-product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .admin-product-actions button {
+    width: 100%;
+    min-height: 40px;
+  }
 }
 
 @media (max-width: 380px) {
   .admin-shell {
-    width: min(100% - 1rem, 1320px);
+    width: min(100% - 0.75rem, 1320px);
   }
 
   .admin-form,
   .admin-product-card {
-    padding: 1rem;
+    padding: 0.85rem;
   }
 
-  .admin-form-actions,
-  .admin-product-actions {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .admin-form-actions button,
-  .admin-product-actions button {
-    width: 100%;
+  .admin-form input:not([type="checkbox"]),
+  .admin-form select,
+  .admin-form textarea {
+    font-size: 16px; /* Prevents auto-zoom on iOS safari */
   }
 }
