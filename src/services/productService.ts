@@ -12,7 +12,12 @@ import {
   where,
 } from "firebase/firestore";
 
-import { db, isFirebaseReady } from "../firebase";
+import {
+  auth,
+  db,
+  firebaseConfig,
+  isFirebaseReady,
+} from "../firebase";
 import type { Product, ProductInput } from "../data/Products";
 
 function productsCollection() {
@@ -99,6 +104,7 @@ export async function getProducts(): Promise<Product[]> {
       normalizeProduct(document.id, document.data() as Record<string, unknown>),
     );
   } catch (error) {
+    
     console.error("[productService] getProducts failed:", error);
     throw new Error(describeFirestoreError(error));
   }
@@ -227,10 +233,21 @@ export async function updateProductStock(
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
-    console.error(`[productService] updateProductStock(${id}) failed:`, error);
+    console.error("[Firebase diagnostic]", {
+      projectId: firebaseConfig.projectId,
+      uid: auth.currentUser?.uid ?? null,
+      isAuthenticated: auth.currentUser !== null,
+    });
+
+    console.error(
+      `[productService] updateProductStock(${id}) failed:`,
+      error,
+    );
+
     throw new Error(describeFirestoreError(error));
   }
 }
+
 
 /** Deletes a product document. */
 export async function deleteProduct(id: string): Promise<void> {
