@@ -31,6 +31,7 @@ export type ProductFormProps = {
   onChange: (values: ProductFormValues) => void;
   onImageChange: (value: ImageSlotValue) => void;
   onSecondaryImageChange: (value: ImageSlotValue) => void;
+  onCreateCategory: (name: string) => Promise<string>;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
 };

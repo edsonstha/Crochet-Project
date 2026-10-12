@@ -1,6 +1,7 @@
-import type { ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 
 import { ImageUploadField } from "../../component/ImageUploadField";
+import { AddCategoryModal } from "./components/AddCategoryModal";
 import type { ProductFormProps } from "./adminTypes";
 
 export function ProductForm({
@@ -14,9 +15,14 @@ export function ProductForm({
   onChange,
   onImageChange,
   onSecondaryImageChange,
+  onCreateCategory,
   onSubmit,
   onCancel,
 }: ProductFormProps) {
+  const [categoryModalOpen, setCategoryModalOpen] = useState(false);
+  const [categorySaving, setCategorySaving] = useState(false);
+  const [categoryError, setCategoryError] = useState("");
+
   const updateField =
     (field: keyof typeof form) =>
     (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -29,10 +35,11 @@ export function ProductForm({
     };
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="admin-form mt-6 space-y-4 rounded-2xl border border-[#E5D8CC] bg-white p-5 shadow-sm sm:p-6"
-    >
+    <>
+      <form
+        onSubmit={onSubmit}
+        className="admin-form mt-6 space-y-4 rounded-2xl border border-[#E5D8CC] bg-white p-5 shadow-sm sm:p-6"
+      >
       <div className="admin-form-heading">
         <span className="admin-eyebrow">{editingId ? "Editing item" : "New item"}</span>
         <h3 className="text-xl font-bold">{editingId ? "Edit Product" : "Add a New Product"}</h3>
@@ -49,8 +56,20 @@ export function ProductForm({
         </label>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">Category *</span>
-          <select value={form.category} onChange={updateField("category")} className="w-full rounded-lg border p-3">
+          <select
+            value={form.category}
+            onChange={(event) => {
+              if (event.target.value === "__add_new_category__") {
+                setCategoryError("");
+                setCategoryModalOpen(true);
+                return;
+              }
+              updateField("category")(event);
+            }}
+            className="w-full rounded-lg border p-3"
+          >
             {categories.map((category) => <option key={category} value={category}>{category}</option>)}
+            <option value="__add_new_category__">+ Add new category</option>
           </select>
         </label>
         <label className="block">
@@ -78,6 +97,34 @@ export function ProductForm({
           Cancel
         </button>
       </div>
-    </form>
+      </form>
+
+      <AddCategoryModal
+        key={categoryModalOpen ? "open" : "closed"}
+        open={categoryModalOpen}
+        saving={categorySaving}
+        error={categoryError}
+        onClose={() => {
+          if (!categorySaving) setCategoryModalOpen(false);
+        }}
+        onSave={async (name) => {
+          setCategorySaving(true);
+          setCategoryError("");
+          try {
+            const createdName = await onCreateCategory(name);
+            onChange({ ...form, category: createdName });
+            setCategoryModalOpen(false);
+          } catch (error) {
+            setCategoryError(
+              error instanceof Error
+                ? error.message
+                : "Could not create category. Please try again.",
+            );
+          } finally {
+            setCategorySaving(false);
+          }
+        }}
+      />
+    </>
   );
 }

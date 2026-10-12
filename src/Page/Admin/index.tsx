@@ -219,16 +219,20 @@ export function Admin() {
 
   }
 
-  async function handleCreateCategory(name: string) {
+  async function handleCreateCategory(name: string): Promise<string> {
     setCategorySaving(true);
     setCategoryError("");
     try {
-      await createCategory(name);
+      const createdCategory = await createCategory(name);
       setCategories(await getCategories());
       setNotice({ type: "success", text: `"${name.trim()}" category created.` });
+      return createdCategory.name;
     } catch (err) {
       console.error("[admin] category create failed:", err);
-      setCategoryError(err instanceof Error ? err.message : "Could not create category.");
+      const message =
+        err instanceof Error ? err.message : "Could not create category.";
+      setCategoryError(message);
+      throw new Error(message);
     } finally {
       setCategorySaving(false);
     }
@@ -292,7 +296,9 @@ export function Admin() {
             loading: categoryLoading,
             saving: categorySaving,
             error: categoryError,
-            onCreate: handleCreateCategory,
+            onCreate: async (name) => {
+              await handleCreateCategory(name);
+            },
             onRename: handleRenameCategory,
             onDelete: handleDeleteCategory,
           }}
@@ -307,6 +313,7 @@ export function Admin() {
             onChange: setForm,
             onImageChange: setImage,
             onSecondaryImageChange: setImageSec,
+            onCreateCategory: handleCreateCategory,
             onSubmit: handleSubmit,
             onCancel: resetForm,
           }}
