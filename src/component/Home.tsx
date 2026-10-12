@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-
 import { Navbar } from "./Navbar";
 import { Footer } from "../Page/Footer";
 import { ProductCard } from "./ProductCard";
@@ -24,7 +23,6 @@ function FeaturedSkeleton() {
 
 export function Home() {
   const { products, loading, error } = useProducts();
-
   const featuredProducts = useMemo(() => pickRandom(products, 5), [products]);
 
   return (
@@ -38,7 +36,7 @@ export function Home() {
         className="hidden md:block absolute top-15 right-4 pointer-events-none"
       />
 
-      {/* HERO SECTION */}
+      {/* ==================== SECTION 1 — HERO ==================== */}
       <section className="relative mx-auto max-w-7xl px-5 pt-24 pb-20 sm:px-10 sm:pt-36 sm:pb-28 lg:px-16 lg:pt-52 lg:pb-36">
         <p className="font-quicksand text-[#A64B42] tracking-[0.2em] sm:tracking-[0.35em] text-xs sm:text-sm uppercase mb-3">
           ✦ Handmade Crochet ✦
@@ -59,15 +57,15 @@ export function Home() {
           to="/products"
           onClick={() => scrollToTop(900)}
           className="inline-flex items-center gap-2 text-white text-base sm:text-lg lg:text-xl font-bold
-    mt-6 px-6 sm:px-8 py-3 bg-[#A64B42] rounded-xl
-    hover:bg-[#8B3D35] hover:scale-105
-    transition-all duration-300 shadow-2xl"
+            mt-6 px-6 sm:px-8 py-3 bg-[#A64B42] rounded-xl
+            hover:bg-[#8B3D35] hover:scale-105
+            transition-all duration-300 shadow-2xl"
         >
           Shop Now →
         </Link>
       </section>
 
-      {/* FEATURED SECTION */}
+      {/* ==================== SECTION 2 — FEATURED PRODUCTS ==================== */}
       <section
         id="items"
         className="bg-linear-to-b from-[#E8DFC9] to-[#EFE4CE] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20"
@@ -128,6 +126,92 @@ export function Home() {
                 →
               </span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== SECTION 3 — BEHIND THE STITCHES ==================== */}
+      <section
+        id="behind-the-stitches"
+        aria-labelledby="behind-the-stitches-title"
+        className="bg-[#E8DFC9] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-24"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* Mobile: collage on top, text below. Desktop: two-column editorial. */}
+          <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
+            
+            {/* ---------- PHOTO COLLAGE ---------- */}
+            <div className="w-full">
+              <div className="grid grid-cols-[1.3fr_1fr] grid-rows-[1fr_0.68fr] gap-2.5 sm:gap-3.5 lg:gap-4">
+                {/* Main portrait image — spans 2 rows */}
+                <img
+                  src="/bg1.png"
+                  alt="Hands crocheting floral motifs with beige yarn"
+                  className="row-span-2 h-full w-full rounded-xl object-cover object-center shadow-md
+                    min-h-[15rem] sm:min-h-[20rem] lg:min-h-[31rem]
+                    sm:rounded-2xl"
+                  loading="lazy"
+                />
+
+                {/* Top-right supporting image */}
+                <img
+                  src="/bg2.png"
+                  alt="Handmade crochet detail"
+                  className="h-full w-full rounded-xl object-cover object-center shadow-md
+                    min-h-[7rem] sm:min-h-[9.5rem] lg:min-h-[15rem]
+                    sm:rounded-2xl"
+                  loading="lazy"
+                />
+
+                {/* Bottom-right supporting image */}
+                <img
+                  src="/bg3.png"
+                  alt="Soft crochet yarn piece"
+                  className="h-full w-full rounded-xl object-cover object-center shadow-md
+                    min-h-[7rem] sm:min-h-[9.5rem] lg:min-h-[15rem]
+                    sm:rounded-2xl"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            {/* ---------- STORY TEXT ---------- */}
+            <div className="w-full max-w-xl lg:max-w-none">
+              <p className="font-quicksand text-[11px] font-bold uppercase tracking-[0.2em] text-[#A64B42] sm:text-xs sm:tracking-[0.3em] lg:text-sm lg:tracking-[0.35em]">
+                ✦ Behind the Stitches ✦
+              </p>
+
+              <h2
+                id="behind-the-stitches-title"
+                className="mt-2.5 font-lora text-xl font-bold leading-snug text-[#2B1D1A]
+                  sm:mt-3 sm:text-2xl lg:text-4xl lg:leading-tight"
+              >
+                Made slowly, thoughtfully, and with heart.
+              </h2>
+
+              <p className="mt-3 font-quicksand text-[13px] leading-relaxed text-[#6E5C50]
+                sm:mt-4 sm:text-sm lg:mt-5 lg:text-base"
+              >
+                Every Shrestha Crochet piece begins with a simple idea, soft
+                yarn, and a little time. Each loop is shaped by hand in a small
+                studio, turning everyday materials into keepsakes made to be
+                loved.
+              </p>
+
+              <Link
+                to="/About"
+                onClick={() => scrollToTop(900)}
+                className="mt-5 inline-flex min-h-[2.75rem] items-center rounded-xl
+                  border border-[#A64B42] px-4 py-2 font-nunito text-[13px] font-bold
+                  text-[#A64B42] transition-all duration-300
+                  hover:bg-[#A64B42] hover:text-white
+                  focus:outline-none focus:ring-2 focus:ring-[#A64B42]/30
+                  sm:mt-6 sm:px-5 sm:text-sm
+                  lg:mt-8 lg:px-6 lg:py-2.5 lg:text-base"
+              >
+                Explore our journey →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

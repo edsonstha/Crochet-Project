@@ -1,6 +1,7 @@
 import type { FormEvent } from "react";
 
 import type { ImageSlotValue } from "../../component/ImageUploadField";
+import type { Category } from "../../services/categoryService";
 
 export type Notice = { type: "success" | "error"; text: string } | null;
 
@@ -26,10 +27,21 @@ export type ProductFormProps = {
   image: ImageSlotValue;
   imageSec: ImageSlotValue;
   saving: boolean;
-  categories?: string[];
+  categories: string[];
   onChange: (values: ProductFormValues) => void;
   onImageChange: (value: ImageSlotValue) => void;
   onSecondaryImageChange: (value: ImageSlotValue) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
+};
+
+export type CategoryManagerProps = {
+  categories: Category[];
+  products: { category: string }[];
+  loading: boolean;
+  saving: boolean;
+  error: string;
+  onCreate: (name: string) => Promise<void>;
+  onRename: (category: Category, name: string) => Promise<void>;
+  onDelete: (category: Category, replacementName?: string) => Promise<void>;
 };

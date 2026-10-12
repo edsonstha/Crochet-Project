@@ -1,7 +1,6 @@
 import type { ChangeEvent } from "react";
 
 import { ImageUploadField } from "../../component/ImageUploadField";
-import { CATEGORIES } from "./adminConstants";
 import type { ProductFormProps } from "./adminTypes";
 
 export function ProductForm({
@@ -11,13 +10,13 @@ export function ProductForm({
   image,
   imageSec,
   saving,
-  categories = CATEGORIES,
+  categories,
   onChange,
   onImageChange,
   onSecondaryImageChange,
   onSubmit,
   onCancel,
-}: ProductFormProps & { categories?: string[] }) {
+}: ProductFormProps) {
   const updateField =
     (field: keyof typeof form) =>
     (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {

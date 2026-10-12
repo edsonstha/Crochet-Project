@@ -1,16 +1,8 @@
 import type { ImageSlotValue } from "../../component/ImageUploadField";
+import { DEFAULT_CATEGORY_NAMES } from "../../services/categoryService";
 import type { ProductFormValues } from "./adminTypes";
 
-export const CATEGORIES = [
-  "Toys",
-  "Bags",
-  "Dolls",
-  "Rattles",
-  "Teethers",
-  "Clothing",
-  "Accessories",
-  "Other",
-];
+export const CATEGORIES = DEFAULT_CATEGORY_NAMES;
 
 export const EMPTY_IMAGE: ImageSlotValue = {
   url: "",

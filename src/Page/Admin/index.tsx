@@ -7,10 +7,17 @@ import { useAuth } from "../../contexts/AuthContext";
 import type { Product } from "../../data/Products";
 import { addProduct, deleteProduct, getProducts, updateProduct, updateProductStock } from "../../services/productService";
 import { migrateProducts } from "../../services/migrateProducts";
-import { getCategories } from "../../component/FilterProduct";
 import { AdminUI } from "./AdminUI";
 import { CATEGORIES, EMPTY_FORM, EMPTY_IMAGE, keywordsFromText, randomDraftId } from "./adminConstants";
 import type { Notice, ProductFormValues } from "./adminTypes";
+import {
+  createCategory,
+  deleteCategory,
+  ensureCategories,
+  getCategories,
+  renameCategory,
+  type Category,
+} from "../../services/categoryService";
 import "./Admin.css";
 
 export function Admin() {
@@ -25,16 +32,19 @@ export function Admin() {
   const [saving, setSaving] = useState(false);
   const [importing, setImporting] = useState(false);
   const [busyProductId, setBusyProductId] = useState<string | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoryLoading, setCategoryLoading] = useState(true);
+  const [categorySaving, setCategorySaving] = useState(false);
+  const [categoryError, setCategoryError] = useState("");
   const [form, setForm] = useState<ProductFormValues>(EMPTY_FORM);
   const [image, setImage] = useState<ImageSlotValue>(EMPTY_IMAGE);
   const [imageSec, setImageSec] = useState<ImageSlotValue>(EMPTY_IMAGE);
   const [draftId] = useState(randomDraftId);
 
-  const categories = useMemo(() => {
-    // Dynamic categories from existing products combined with base categories
-    const fromProducts = getCategories(products).filter((c) => c !== "All");
-    return Array.from(new Set([...CATEGORIES, ...fromProducts]));
-  }, [products]);
+  const categoryNames = useMemo(
+    () => categories.map((category) => category.name),
+    [categories],
+  );
 
   const loadProducts = useCallback(async () => {
     try {
@@ -49,6 +59,42 @@ export function Admin() {
   }, []);
 
   useEffect(() => { void loadProducts(); }, [loadProducts]);
+  useEffect(() => {
+    if (loading) return;
+
+    let cancelled = false;
+    setCategoryLoading(true);
+    setCategoryError("");
+
+    void getCategories()
+      .then((storedCategories) =>
+        ensureCategories(
+          storedCategories.length > 0
+            ? products.map((product) => product.category)
+            : [...CATEGORIES, ...products.map((product) => product.category)],
+        ),
+      )
+      .then((nextCategories) => {
+        if (!cancelled) setCategories(nextCategories);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          console.error("[admin] failed to load categories:", err);
+          setCategoryError(
+            err instanceof Error
+              ? err.message
+              : "Could not load categories. Please try again.",
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setCategoryLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loading, products]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(null), 6000);
@@ -73,7 +119,9 @@ export function Admin() {
     setForm({
       name: product.name,
       price: product.price,
-      category: categories.includes(product.category) ? product.category : product.category || categories[0],
+      category: categoryNames.includes(product.category)
+        ? product.category
+        : product.category || categoryNames[0] || CATEGORIES[0],
       description: product.description,
       available: product.available,
       keywordText: (product.keyword ?? []).join(", "),
@@ -168,6 +216,54 @@ export function Admin() {
     } finally {
       setImporting(false);
     }
+
+  }
+
+  async function handleCreateCategory(name: string) {
+    setCategorySaving(true);
+    setCategoryError("");
+    try {
+      await createCategory(name);
+      setCategories(await getCategories());
+      setNotice({ type: "success", text: `"${name.trim()}" category created.` });
+    } catch (err) {
+      console.error("[admin] category create failed:", err);
+      setCategoryError(err instanceof Error ? err.message : "Could not create category.");
+    } finally {
+      setCategorySaving(false);
+    }
+  }
+
+  async function handleRenameCategory(category: Category, name: string) {
+    setCategorySaving(true);
+    setCategoryError("");
+    try {
+      await renameCategory(category, name, products);
+      await loadProducts();
+      setCategories(await getCategories());
+      setNotice({ type: "success", text: `"${category.name}" renamed successfully.` });
+    } catch (err) {
+      console.error("[admin] category rename failed:", err);
+      setCategoryError(err instanceof Error ? err.message : "Could not rename category.");
+    } finally {
+      setCategorySaving(false);
+    }
+  }
+
+  async function handleDeleteCategory(category: Category, replacementName?: string) {
+    setCategorySaving(true);
+    setCategoryError("");
+    try {
+      await deleteCategory(category, products, replacementName);
+      await loadProducts();
+      setCategories(await getCategories());
+      setNotice({ type: "success", text: `"${category.name}" deleted.` });
+    } catch (err) {
+      console.error("[admin] category delete failed:", err);
+      setCategoryError(err instanceof Error ? err.message : "Could not delete category.");
+    } finally {
+      setCategorySaving(false);
+    }
   }
 
   async function handleLogout() {
@@ -189,7 +285,17 @@ export function Admin() {
           products={products}
           loading={loading}
           busyProductId={busyProductId}
-          categories={categories}
+          categories={categoryNames}
+          categoryManager={{
+            categories,
+            products,
+            loading: categoryLoading,
+            saving: categorySaving,
+            error: categoryError,
+            onCreate: handleCreateCategory,
+            onRename: handleRenameCategory,
+            onDelete: handleDeleteCategory,
+          }}
           productForm={{
             editingId,
             draftId,
@@ -197,7 +303,7 @@ export function Admin() {
             image,
             imageSec,
             saving,
-            categories,
+            categories: categoryNames,
             onChange: setForm,
             onImageChange: setImage,
             onSecondaryImageChange: setImageSec,

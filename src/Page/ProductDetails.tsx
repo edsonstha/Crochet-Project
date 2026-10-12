@@ -42,7 +42,7 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(0);
-  // Track image load errors per-index instead of globally
+  // Track image load errors per index
   const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -100,8 +100,7 @@ export default function ProductDetails() {
     };
   }, [id]);
 
-  // Build a cleaned, deduplicated array of valid image paths.
-  // Recomputed whenever product changes.
+  // Build cleaned, deduplicated image paths
   const images = useMemo((): string[] => {
     if (!product) return [];
 
@@ -130,7 +129,7 @@ export default function ProductDetails() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [id]);
 
-  // Navigation callbacks (defined before early returns to satisfy hooks rules)
+  // Navigation callbacks
   const prev = useCallback(
     () => setActiveIndex((i) => (i - 1 + images.length) % images.length),
     [images.length],

@@ -7,11 +7,13 @@ import {
   FilterProduct,
   filterProducts,
   getCategories,
+  normalizeCategory,
   normalizeFilters,
   type Filters,
 } from "../component/FilterProduct";
 import { useLocation } from "react-router-dom";
 import { useProducts } from "../hooks/useProducts";
+import { getCategories as getStoredCategories } from "../services/categoryService";
 
 const FILTERS_STORAGE_KEY = "productFilter";
 
@@ -32,6 +34,7 @@ function readSavedFilters(): Filters {
 
 export default function Products() {
   const { products, loading, error } = useProducts();
+  const [storedCategories, setStoredCategories] = useState<string[]>([]);
 
   const location = useLocation();
 
@@ -41,15 +44,47 @@ export default function Products() {
     }
   }, [location.state]);
 
-  const categories = useMemo(() => getCategories(products), [products]);
+  useEffect(() => {
+    void getStoredCategories()
+      .then((items) => setStoredCategories(items.map((item) => item.name)))
+      .catch((categoryError) => {
+        console.error("Failed to load stored categories:", categoryError);
+      });
+  }, []);
+
+  const categories = useMemo(() => {
+    const productCategories = getCategories(products).filter(
+      (category) => category !== "All",
+    );
+    return [
+      "All",
+      ...Array.from(new Set([...storedCategories, ...productCategories])),
+    ];
+  }, [products, storedCategories]);
 
   const [filters, setFilters] = useState<Filters>(readSavedFilters);
 
-  const filtered = useMemo(() => filterProducts(products, filters), [products, filters]);
+  const effectiveFilters = useMemo(() => {
+    const categoryIsAvailable =
+      filters.category === "All" ||
+      categories.length === 0 ||
+      categories.some(
+        (category) => normalizeCategory(category) === normalizeCategory(filters.category),
+      );
+
+    return categoryIsAvailable
+      ? filters
+      : { ...filters, category: "All" };
+  }, [categories, filters]);
+
+  const filtered = useMemo(
+    () => filterProducts(products, effectiveFilters),
+    [products, effectiveFilters],
+  );
 
   useEffect(() => {
-    localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters));
-  }, [filters]);
+    localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(effectiveFilters));
+  }, [effectiveFilters]);
 
   return (
     <>
@@ -72,7 +107,7 @@ export default function Products() {
 
       <div className="mx-auto flex max-w-7xl flex-col gap-5 px-3 pb-12 pt-0 sm:px-6 lg:flex-row lg:gap-8 lg:px-12">
         <FilterProduct
-          filters={filters}
+          filters={effectiveFilters}
           setFilters={setFilters}
           filtered={filtered.length}
           categories={categories}

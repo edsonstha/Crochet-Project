@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import type { Product } from "../data/Products";
 
 export type Filters = {
@@ -16,6 +17,10 @@ export const DEFAULT_FILTERS: Filters = {
   maxPrice: 2500,
   sortBy: "featured",
 };
+
+export function normalizeCategory(value: string): string {
+  return value.trim().replace(/\s+/g, " ").toLowerCase();
+}
 
 export function normalizeFilters(value: unknown): Filters {
   if (!value || typeof value !== "object") return DEFAULT_FILTERS;
@@ -75,7 +80,8 @@ export function filterProducts(
   return products
     .filter(
       (product) =>
-        filters.category === "All" || product.category === filters.category,
+        filters.category === "All" ||
+        normalizeCategory(product.category) === normalizeCategory(filters.category),
     )
     .filter((product) => !filters.inStockOnly || product.available)
     .filter((product) => toPrice(product.price) <= filters.maxPrice)
@@ -100,7 +106,7 @@ export function pickRandom(products: Product[], count: number): Product[] {
 
 type Props = {
   filters: Filters;
-  setFilters: (filters: Filters) => void;
+  setFilters: Dispatch<SetStateAction<Filters>>;
   filtered: number;
   categories: string[];
 };
@@ -114,7 +120,7 @@ export function FilterProduct({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const update = <K extends keyof Filters>(key: K, value: Filters[K]) => {
-    setFilters({ ...filters, [key]: value });
+    setFilters((current) => ({ ...current, [key]: value }));
   };
 
   const resetFilters = () => {

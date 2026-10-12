@@ -1,8 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { Product } from "../../data/Products";
 import { ProductForm } from "./ProductForm";
 import type {
   AdminCounts,
+  CategoryManagerProps,
   Notice,
   ProductFormProps,
 } from "./adminTypes";
@@ -18,6 +19,7 @@ type AdminUIProps = {
   loading: boolean;
   busyProductId: string | null;
   categories?: string[];
+  categoryManager: CategoryManagerProps;
   productForm: ProductFormProps;
   onImport: () => void;
   onRefreshClaims: () => void;
@@ -41,6 +43,7 @@ export function AdminUI({
   loading,
   busyProductId,
   categories = [],
+  categoryManager,
   productForm,
   onImport,
   onRefreshClaims,
@@ -139,6 +142,13 @@ export function AdminUI({
 
   const hasActiveFilters = searchTerm !== "" || selectedCategory !== "All" || stockFilter !== "all" || sortBy !== "newest";
 
+  useEffect(() => {
+    if (selectedCategory !== "All" && !filterCategories.includes(selectedCategory)) {
+      setSelectedCategory("All");
+      setCurrentPage(1);
+    }
+  }, [filterCategories, selectedCategory]);
+
   function resetAllFilters() {
     setSearchTerm("");
     setSelectedCategory("All");
@@ -230,6 +240,8 @@ export function AdminUI({
           {error}
         </p>
       )}
+
+      <CategoryManager {...categoryManager} />
 
       {showForm && <ProductForm {...productForm} />}
 
@@ -687,6 +699,164 @@ export function AdminUI({
         </section>
       )}
     </>
+  );
+}
+
+function CategoryManager({
+  categories,
+  products,
+  loading,
+  saving,
+  error,
+  onCreate,
+  onRename,
+  onDelete,
+}: CategoryManagerProps) {
+  const [newName, setNewName] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingName, setEditingName] = useState("");
+  const [replacementById, setReplacementById] = useState<Record<string, string>>({});
+  const [actionError, setActionError] = useState("");
+
+  const productCount = (name: string) =>
+    products.filter((product) => product.category === name).length;
+
+  async function submitNewCategory(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setActionError("");
+    await onCreate(newName);
+    setNewName("");
+  }
+
+  async function submitRename(category: CategoryManagerProps["categories"][number]) {
+    setActionError("");
+    await onRename(category, editingName);
+    setEditingId(null);
+    setEditingName("");
+  }
+
+  async function confirmDelete(category: CategoryManagerProps["categories"][number]) {
+    const count = productCount(category.name);
+    const replacement = replacementById[category.id];
+
+    if (count > 0 && !replacement) {
+      setActionError("Choose a replacement category before deleting a category with products.");
+      return;
+    }
+
+    setActionError("");
+    const message =
+      count > 0
+        ? `Move ${count} product${count === 1 ? "" : "s"} to "${replacement}" and delete "${category.name}"?`
+        : `Delete "${category.name}"?`;
+
+    if (window.confirm(message)) {
+      await onDelete(category, replacement);
+      setReplacementById((current) => {
+        const next = { ...current };
+        delete next[category.id];
+        return next;
+      });
+    }
+  }
+
+  return (
+    <section className="mt-6 rounded-2xl border border-[#D4C7A9] bg-white p-4 shadow-xs sm:p-5">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="admin-eyebrow">Catalogue Settings</span>
+          <h2 className="text-xl font-bold text-[#2B1D1A]">Manage Categories</h2>
+          <p className="mt-1 text-xs text-[#6E5C50] sm:text-sm">
+            Add, rename, or safely reassign products before deleting a category.
+          </p>
+        </div>
+        {loading && <span className="text-xs text-[#6E5C50]">Loading categories...</span>}
+      </div>
+
+      <form onSubmit={submitNewCategory} className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <label className="sr-only" htmlFor="new-category-name">New category name</label>
+        <input
+          id="new-category-name"
+          value={newName}
+          onChange={(event) => setNewName(event.target.value)}
+          placeholder="New category name"
+          disabled={saving || loading}
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#D4C7A9] px-3 text-sm outline-none focus:border-[#A64B42] focus:ring-2 focus:ring-[#A64B42]/20 disabled:bg-[#F7F1EB]"
+        />
+        <button
+          type="submit"
+          disabled={saving || loading || !newName.trim()}
+          className="min-h-11 rounded-xl bg-[#A64B42] px-5 text-sm font-bold text-white disabled:opacity-50"
+        >
+          {saving ? "Saving..." : "Add Category"}
+        </button>
+      </form>
+
+      {(error || actionError) && (
+        <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+          {error || actionError}
+        </p>
+      )}
+
+      {!loading && categories.length === 0 && (
+        <p className="mt-4 text-sm text-[#6E5C50]">No categories found.</p>
+      )}
+
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        {categories.map((category) => {
+          const count = productCount(category.name);
+          const isEditing = editingId === category.id;
+          const replacementOptions = categories.filter((item) => item.id !== category.id);
+          const replacement = replacementById[category.id] ?? "";
+
+          return (
+            <div key={category.id} className="rounded-xl border border-[#EADFD5] bg-[#FAF7F2] p-3">
+              {isEditing ? (
+                <div className="flex flex-col gap-2">
+                  <label className="sr-only" htmlFor={`edit-category-${category.id}`}>Category name</label>
+                  <input
+                    id={`edit-category-${category.id}`}
+                    value={editingName}
+                    onChange={(event) => setEditingName(event.target.value)}
+                    disabled={saving}
+                    className="min-h-10 rounded-lg border border-[#D4C7A9] bg-white px-3 text-sm outline-none focus:border-[#A64B42]"
+                  />
+                  <div className="flex gap-2">
+                    <button type="button" disabled={saving || !editingName.trim()} onClick={() => void submitRename(category)} className="rounded-lg bg-[#A64B42] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Save</button>
+                    <button type="button" disabled={saving} onClick={() => setEditingId(null)} className="rounded-lg border border-[#D4C7A9] bg-white px-3 py-2 text-xs font-bold text-[#2B1D1A]">Cancel</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate font-bold text-[#2B1D1A]">{category.name}</p>
+                    <p className="text-xs text-[#6E5C50]">{count} product{count === 1 ? "" : "s"}</p>
+                  </div>
+                  <div className="flex shrink-0 gap-1.5">
+                    <button type="button" disabled={saving} onClick={() => { setEditingId(category.id); setEditingName(category.name); }} className="rounded-lg border border-[#D4C7A9] bg-white px-2.5 py-2 text-xs font-bold text-[#2B1D1A]">Edit</button>
+                    <button type="button" disabled={saving || (count > 0 && replacementOptions.length === 0)} onClick={() => void confirmDelete(category)} className="rounded-lg bg-red-600 px-2.5 py-2 text-xs font-bold text-white disabled:opacity-50">Delete</button>
+                  </div>
+                </div>
+              )}
+
+              {!isEditing && count > 0 && replacementOptions.length > 0 && (
+                <label className="mt-2 flex items-center gap-2 text-xs text-[#6E5C50]">
+                  <span>Move products to</span>
+                  <select
+                    value={replacement}
+                    onChange={(event) => setReplacementById((current) => ({ ...current, [category.id]: event.target.value }))}
+                    className="min-w-0 flex-1 rounded-lg border border-[#D4C7A9] bg-white px-2 py-1.5 text-xs"
+                  >
+                    <option value="">Choose category...</option>
+                    {replacementOptions.map((option) => <option key={option.id} value={option.name}>{option.name}</option>)}
+                  </select>
+                </label>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
