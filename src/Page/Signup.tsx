@@ -1,19 +1,6 @@
 import { Link } from "react-router-dom";
 import { Navbar } from "./../component/Navbar";
 
-/**
- * Public sign-ups are intentionally disabled.
- *
- * This shop has exactly one administrator. Newly registered Firebase users are
- * ordinary users with no admin claim, so they could never manage products, and
- * an open sign-up form would only create unused accounts. Administrator
- * accounts are created manually in the Firebase console and promoted with the
- * `admin` custom claim (see README -> Firebase Setup).
- *
- * To re-enable public sign-up, create the account with
- * `createUserWithEmailAndPassword(auth, email, password)` here and send the new
- * user to /login. Never grant the admin claim from the client.
- */
 export function Signup() {
   return (
     <>

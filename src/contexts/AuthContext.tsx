@@ -71,9 +71,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setResolvingClaims(true);
 
         try {
-          // `getIdTokenResult()` returns the cached token and refreshes it only
-          // when expired. The login screen forces a refresh when needed so a
-          // freshly granted admin claim is picked up immediately.
           const tokenResult = await currentUser.getIdTokenResult();
 
           if (!active) return;

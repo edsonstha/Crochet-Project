@@ -581,7 +581,7 @@ export function AdminUI({
 
           {/* MOBILE & TABLET CARD GRID VIEW (Shown on < 1024px) */}
           {!loading && filteredProducts.length > 0 && (
-            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:hidden gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 min-[420px]:grid-cols-2 lg:hidden gap-3 sm:gap-4">
               {paginatedProducts.map((product) => (
                 <div
                   key={product.id}

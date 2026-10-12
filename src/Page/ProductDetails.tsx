@@ -26,12 +26,10 @@ function isValidImagePath(path: string): boolean {
     return true;
   }
 
-  // Accept absolute paths starting with /
   if (trimmed.startsWith("/")) {
     return true;
   }
 
-  // Reject anything else (e.g., "N/A", "none", relative paths without /)
   return false;
 }
 
@@ -156,10 +154,9 @@ export default function ProductDetails() {
 
   const soldOut = product?.available === false;
 
-  // Current image is valid if it exists and hasn't errored
   const currentImageValid = images.length > 0 && !imageErrors.has(activeIndex);
 
-  // Early returns for loading/error states (after all hooks)
+  // Early returns for loading/error states
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAF7F2]">
@@ -216,7 +213,7 @@ export default function ProductDetails() {
     );
   }
 
-  // WhatsApp order link (uses primary product image)
+  // WhatsApp order link
   const primaryImageUrl = getImagePath(product.src);
   const fullImageUrl = primaryImageUrl.startsWith("http")
     ? primaryImageUrl

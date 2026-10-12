@@ -51,8 +51,6 @@ export function Login() {
     try {
       const credential = await signInWithEmailAndPassword(auth, email, password);
 
-      // Force an ID token refresh so a custom claim granted by the admin script
-      // is visible immediately, then verify it before entering the dashboard.
       const tokenResult = await credential.user.getIdTokenResult(true);
 
       if (tokenResult.claims.admin !== true) {
