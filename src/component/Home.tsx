@@ -8,6 +8,51 @@ import { useProducts } from "../hooks/useProducts";
 import { pickRandom } from "./FilterProduct";
 import "./css/Home.css";
 
+const messages = [
+  "Handmade with Love",
+  "Unique Crochet Gifts",
+  "Crafted with Care",
+  "Made Just for You",
+  "Every Stitch Tells a Story",
+  "Thoughtfully Handmade",
+  "Made with Heart",
+  "Beautifully Crafted",
+];
+
+export function Marquee() {
+  return (
+    <section
+      className="w-full overflow-hidden bg-[#A64B42] py-2.5 sm:py-3 lg:py-3.5"
+      aria-label="Shrestha Crochet: handmade with love, unique crochet gifts, crafted with care, made just for you"
+    >
+      <div
+      
+        className="flex w-max animate-marquee hover:[animation-play-state:paused]"
+        aria-hidden="true"
+      >
+{[0, 1, 2, 3].map((group) => (
+  <div
+    key={group}
+    className="flex shrink-0 items-center gap-5 pr-5 sm:gap-7 sm:pr-7 lg:gap-9 lg:pr-9"
+  >
+    {messages.map((message) => (
+      <span
+        key={`${group}-${message}`}
+        className="inline-flex shrink-0 items-center gap-5 whitespace-nowrap font-quicksand text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFF9F1] sm:gap-7 sm:text-xs sm:tracking-[0.1em] lg:gap-9 lg:text-sm lg:tracking-[0.12em]"
+      >
+        {message}
+        <span className="text-[#E8DFC9]" aria-hidden="true">
+          ✿
+        </span>
+      </span>
+    ))}
+  </div>
+))}
+      </div>
+    </section>
+  );
+}
+
 function FeaturedSkeleton() {
   return (
     <div className="grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
@@ -64,8 +109,7 @@ export function Home() {
           Shop Now →
         </Link>
       </section>
-
-      {/* ==================== SECTION 2 — FEATURED PRODUCTS ==================== */}
+      <Marquee />
       <section
         id="items"
         className="bg-linear-to-b from-[#E8DFC9] to-[#EFE4CE] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20"
@@ -139,7 +183,6 @@ export function Home() {
         <div className="mx-auto max-w-7xl">
           {/* Mobile: collage on top, text below. Desktop: two-column editorial. */}
           <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
-            
             {/* ---------- PHOTO COLLAGE ---------- */}
             <div className="w-full">
               <div className="grid grid-cols-[1.3fr_1fr] grid-rows-[1fr_0.68fr] gap-2.5 sm:gap-3.5 lg:gap-4">
@@ -189,7 +232,8 @@ export function Home() {
                 Made slowly, thoughtfully, and with heart.
               </h2>
 
-              <p className="mt-3 font-quicksand text-[13px] leading-relaxed text-[#6E5C50]
+              <p
+                className="mt-3 font-quicksand text-[13px] leading-relaxed text-[#6E5C50]
                 sm:mt-4 sm:text-sm lg:mt-5 lg:text-base"
               >
                 Every Shrestha Crochet piece begins with a simple idea, soft

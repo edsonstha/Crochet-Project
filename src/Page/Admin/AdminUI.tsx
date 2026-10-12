@@ -663,8 +663,6 @@ export function AdminUI({
             </div>
           )}
 
-  
-
 {/* DESKTOP PRODUCT VIEWS: LIST, GRID, AND LARGE */}
 {!loading && filteredProducts.length > 0 && (
   <div
@@ -793,7 +791,6 @@ export function AdminUI({
     ))}
   </div>
 )}
-
 
 {!loading && filteredProducts.length > 0 && viewMode !== "large" && (
   viewMode === "list" ? (
@@ -946,7 +943,6 @@ export function AdminUI({
   )
 )}
 
-
           {/* PAGINATION CONTROLS */}
           {!loading && filteredProducts.length > 0 && (
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-[#D4C7A9] bg-card p-3 sm:p-4 text-xs">
@@ -1017,6 +1013,7 @@ function CategoryManager({
   >({});
   const [actionError, setActionError] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
+  const [showAllCategories, setShowAllCategories] = useState(false);
 
   const productCount = (name: string) =>
     products.filter((product) => product.category === name).length;
@@ -1151,7 +1148,7 @@ function CategoryManager({
           )}
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {categories.map((category) => {
+            {(showAllCategories ? categories : categories.slice(0, 3)).map((category) => {
               const count = productCount(category.name);
               const isEditing = editingId === category.id;
               const replacementOptions = categories.filter(
@@ -1261,6 +1258,29 @@ function CategoryManager({
               );
             })}
           </div>
+
+          {categories.length > 3 && (
+            <button
+              type="button"
+              aria-expanded={showAllCategories}
+              onClick={() => setShowAllCategories((v) => !v)}
+              className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#D4C7A9] bg-white px-3 py-2 text-xs font-semibold text-[#2B1D1A] transition-colors hover:bg-[#FAF7F2]"
+            >
+              {showAllCategories ? "Show less" : "Show all categories"}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className={`h-4 w-4 transition-transform ${showAllCategories ? "-rotate-180" : ""}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          )}
         </div>
       )}
     </section>
