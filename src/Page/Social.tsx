@@ -25,8 +25,8 @@ const socials = [
   },
   {
     name: "WhatsApp",
-    handle: "+977 9843114156",
-    href: "https://wa.me/9779843114156",
+    handle: "+977 9709155188",
+    href: "https://wa.me/9779709155188",
     emoji:
       "https://img.icons8.com/?size=100&id=AltfLkFSP7XN&format=png&color=000000",
   },

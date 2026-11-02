@@ -47,9 +47,9 @@ export function About() {
       <section className="px-5 pb-16 sm:px-6 sm:pb-20">
         <div className="max-w-3xl mx-auto bg-card rounded-2xl p-5 sm:p-8 md:p-12 shadow-md">
           <p className="font-quicksand text-text-muted leading-relaxed mb-4">
-            Shrestha Crochet started with a simple hook, a ball of soft cotton yarn,
-            and a love for making things with my own hands. What began as a
-            quiet hobby slowly turned into a little studio full of bunnies,
+            Shrestha Crochet started with a simple hook, a ball of soft cotton
+            yarn, and a love for making things with my own hands. What began as
+            a quiet hobby slowly turned into a little studio full of bunnies,
             dolls, bags, and baby rattles.
           </p>
           <p className="font-quicksand text-text-muted leading-relaxed mb-4">
@@ -59,8 +59,8 @@ export function About() {
           </p>
           <p className="font-quicksand text-text-muted leading-relaxed">
             Whether it's a gift for a newborn, a keepsake for a loved one, or a
-            little something for yourself, thank you for supporting handmade.
-            It means the world. 🧶❤️
+            little something for yourself, thank you for supporting handmade. It
+            means the world. 🧶❤️
           </p>
 
           <p className="font-lora italic text-text mt-8 text-right">
@@ -102,8 +102,11 @@ export function About() {
           We love custom orders — a specific color, size, or a one-of-a-kind
           piece just for you.
         </p>
+
         <a
-          href="https://wa.me/9779843114156"
+          href={`https://wa.me/9779709155188?text=${encodeURIComponent(
+            "Hi Shrestha Crochet! 👋\n\nI visited your website and I'm interested in placing a custom crochet order.\n\nCould you please share more details about the available options?\n\nThank you! 🧶❤️",
+          )}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 mt-6 sm:mt-8 rounded-xl bg-[#A64B42] px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-[#8B3D35] hover:shadow-lg active:scale-[0.98]"

@@ -34,7 +34,7 @@ function isValidImagePath(path: string): boolean {
 }
 
 const SITE_URL = "https://shrestha-crochet.vercel.app";
-const PHONE = "9779843114156";
+const PHONE = "9779709155188";
 
 export default function ProductDetails() {
   const { id } = useParams();

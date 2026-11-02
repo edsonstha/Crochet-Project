@@ -97,12 +97,12 @@ export function Footer() {
 
             <li>
               <a
-                href="https://wa.me/9779843114156"
+                href="https://wa.me/9779709155188"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-accent transition-colors duration-200"
               >
-                ☎ +977 9843114156
+                ☎ +977 9709155188
               </a>
             </li>
 
