@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
+import { AdminDetail } from "./utils/AdminDetail";
 
-const PHONE = "9779709155188";
-const DEFAULT_MESSAGE = encodeURIComponent(
-  "Hello! 👋 I'd like to ask about a crochet order.\n\n" +
-    "What handmade items do you have available?\n" +
-    "Please share prices and shipping details. Thank you! 🧶",
-);
-const WHATSAPP_URL = `https://wa.me/${PHONE}?text=${DEFAULT_MESSAGE}`;
+// const DEFAULT_MESSAGE = encodeURIComponent(
+//   "Hello! 👋 I'd like to ask about a crochet order.\n\n" +
+//     "What handmade items do you have available?\n" +
+//     "Please share prices and shipping details. Thank you! 🧶",
+// );
+const WHATSAPP_URL = `https://wa.me/${AdminDetail.phone}?text=${encodeURIComponent(AdminDetail.whatsApp_Default_Message)}`;
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (

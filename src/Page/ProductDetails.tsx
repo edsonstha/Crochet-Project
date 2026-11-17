@@ -5,6 +5,7 @@ import { Footer } from "./Footer";
 import { ProductCard } from "../component/ProductCard";
 import { getProductById, getRelatedProducts } from "../services/productService";
 import type { Product } from "../data/Products";
+import { AdminDetail } from "../component/utils/AdminDetail";
 
 /** Cloudinary/Firebase download URLs are used as-is; legacy paths get a leading slash. */
 function getImagePath(imagePath?: string): string {
@@ -33,7 +34,7 @@ function isValidImagePath(path: string): boolean {
 }
 
 const SITE_URL = "https://shrestha-crochet.vercel.app";
-const PHONE = "9779709155188";
+// const PHONE = "9779709155188";
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -310,7 +311,7 @@ export default function ProductDetails() {
 *Product Image:* ${fullImageUrl}
 
 Please let me know if this product is available. Thank you! 😊`;
-  const whatsappUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(orderMessage)}`;
+  const whatsappUrl = `https://wa.me/${AdminDetail.phone}?text=${encodeURIComponent(orderMessage)}`;
 
   return (
     <div className="min-h-screen text-[#2B1D1A]">
@@ -422,7 +423,7 @@ Please complete your order in WhatsApp. We'll get back to you soon.
                   border border-[#E6DED2]"
               >
                 {!currentImageValid ? (
-                  <div className="flex h-[240px] w-full items-center justify-center min-[370px]:h-[290px] sm:h-[390px] md:h-[460px] lg:h-[480px] xl:h-[500px]">
+                  <div className="flex h-[180px] w-full items-center justify-center min-[370px]:h-[220px] sm:h-[300px] md:h-[350px] lg:h-[370px] xl:h-[390px]">
                     <p className="font-quicksand text-sm text-[#8A7A70]">
                       Image unavailable
                     </p>
@@ -433,9 +434,9 @@ Please complete your order in WhatsApp. We'll get back to you soon.
                     alt={product.name}
                     onError={() => handleMainImageError(activeIndex)}
                     className="w-full
-                      h-[240px] min-[370px]:h-[290px]
-                      sm:h-[390px] md:h-[460px]
-                      lg:h-[480px] xl:h-[500px]
+                      h-[180px] min-[370px]:h-[220px]
+                      sm:h-[300px] md:h-[350px]
+                      lg:h-[370px] xl:h-[390px]
                       object-cover
                       transition-transform duration-700
                       hover:scale-105"
@@ -542,8 +543,8 @@ Please complete your order in WhatsApp. We'll get back to you soon.
                         src={getImagePath(img)}
                         alt={`${product.name} ${i + 1}`}
                         onError={() => handleThumbnailError(i)}
-                        className="h-14 w-14 min-[390px]:h-16 min-[390px]:w-16
-                          sm:h-18 sm:w-18 md:h-20 md:w-20
+                        className="h-12 w-12 min-[390px]:h-14 min-[390px]:w-14
+                          sm:h-16 sm:w-16 md:h-18 md:w-18
                           object-cover cursor-pointer"
                       />
                     </button>

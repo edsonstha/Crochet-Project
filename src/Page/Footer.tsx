@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { scrollToTop } from "../component/utils/scrollTop";
+import { AdminDetail } from "../component/utils/AdminDetail";
 const year = new Date().getFullYear();
 
 export function Footer() {
@@ -45,7 +46,8 @@ export function Footer() {
               <Link
                 to="/#home"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(900)}>
+                onClick={() => scrollToTop(900)}
+              >
                 Home
               </Link>
             </li>
@@ -54,7 +56,8 @@ export function Footer() {
               <Link
                 to="/products"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(900)}>
+                onClick={() => scrollToTop(900)}
+              >
                 Products
               </Link>
             </li>
@@ -63,7 +66,8 @@ export function Footer() {
               <Link
                 to="/About"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(900)}>
+                onClick={() => scrollToTop(900)}
+              >
                 About
               </Link>
             </li>
@@ -72,7 +76,8 @@ export function Footer() {
               <Link
                 to="/Social"
                 className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200"
-              onClick={()=> scrollToTop(900)}>
+                onClick={() => scrollToTop(900)}
+              >
                 Social
               </Link>
             </li>
@@ -97,7 +102,7 @@ export function Footer() {
 
             <li>
               <a
-                href="https://wa.me/9779709155188"
+                href={`https://wa.me/${AdminDetail.phone}?text=${encodeURIComponent(AdminDetail.whatsApp_Default_Message)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-accent transition-colors duration-200"

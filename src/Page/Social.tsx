@@ -1,39 +1,42 @@
 import { Navbar } from "../component/Navbar";
 import { Footer } from "./Footer";
+import { AdminDetail } from "../component/utils/AdminDetail";
+import { href } from "react-router-dom";
 
 const socials = [
   {
     name: "Instagram",
     handle: "@shresthacrochet",
-    href: "#",
+    href: AdminDetail.instagram,
     emoji:
       "https://img.icons8.com/?size=100&id=Xy10Jcu1L2Su&format=png&color=000000",
   },
   {
     name: "Facebook",
     handle: "shresthacrochet",
-    href: "#",
+    href: AdminDetail.facebook,
     emoji:
       "https://img.icons8.com/?size=100&id=uLWV5A9vXIPu&format=png&color=000000",
   },
   {
     name: "TikTok",
     handle: "@shresthacrochet",
-    href: "https://www.tiktok.com/@shresthacrochet?is_from_webapp=1&sender_device=pc",
+    href: AdminDetail.tiktok,
     emoji:
       "https://img.icons8.com/?size=100&id=fdfLpA6fsXN2&format=png&color=000000",
   },
   {
     name: "WhatsApp",
     handle: "+977 9709155188",
-    href: "https://wa.me/9779709155188",
+    href: `https://wa.me/${AdminDetail.phone}?text=${encodeURIComponent(AdminDetail.whatsApp_Default_Message)}`,
     emoji:
       "https://img.icons8.com/?size=100&id=AltfLkFSP7XN&format=png&color=000000",
   },
   {
     name: "Email",
     handle: "shresthacrochet@gmail.com",
-    href: "mailto:shresthacrochet@gmail.com",
+    // href: "mailto:shresthacrochet@gmail.com",
+    href:`${AdminDetail.gmail}`,
     emoji:
       "https://img.icons8.com/?size=100&id=qyRpAggnV0zH&format=png&color=000000",
   },

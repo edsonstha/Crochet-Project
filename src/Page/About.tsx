@@ -1,5 +1,6 @@
 import { Navbar } from "../component/Navbar";
 import { Footer } from "./Footer";
+import { AdminDetail } from "../component/utils/AdminDetail";
 
 const values = [
   {
@@ -104,9 +105,7 @@ export function About() {
         </p>
 
         <a
-          href={`https://wa.me/9779709155188?text=${encodeURIComponent(
-            "Hi Shrestha Crochet! 👋\n\nI visited your website and I'm interested in placing a custom crochet order.\n\nCould you please share more details about the available options?\n\nThank you! 🧶❤️",
-          )}`}
+          href={`https://wa.me/${AdminDetail.phone}?text=${encodeURIComponent(AdminDetail.whatsApp_Default_Message)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 mt-6 sm:mt-8 rounded-xl bg-[#A64B42] px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-[#8B3D35] hover:shadow-lg active:scale-[0.98]"
