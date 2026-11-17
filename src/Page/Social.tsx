@@ -1,7 +1,6 @@
 import { Navbar } from "../component/Navbar";
 import { Footer } from "./Footer";
 import { AdminDetail } from "../component/utils/AdminDetail";
-import { href } from "react-router-dom";
 
 const socials = [
   {
