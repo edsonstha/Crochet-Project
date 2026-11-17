@@ -9,6 +9,7 @@ import Products from "./Page/Products";
 import { NotFound } from "./Page/NotFound";
 import { Admin } from "./Page/Admin";
 import { ProtectedRoute } from "./component/ProtectedRoute";
+import WhatsAppFloat from "./component/WhatsAppFloat";
 import { firebaseConfigError } from "./firebase";
 import "./App.css";
 
@@ -35,6 +36,7 @@ function App() {
 
   return (
     <>
+      <WhatsAppFloat />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />

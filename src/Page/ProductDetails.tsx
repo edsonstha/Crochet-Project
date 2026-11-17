@@ -21,7 +21,6 @@ function isValidImagePath(path: string): boolean {
   const trimmed = path.trim();
   if (!trimmed) return false;
 
-  // Accept absolute URLs
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
     return true;
   }
@@ -40,7 +39,6 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(0);
-  // Track image load errors per index
   const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -48,6 +46,93 @@ export default function ProductDetails() {
   const [loading, setLoading] = useState(() => Boolean(id));
   const [error, setError] = useState("");
 
+  // ===== Thank-you toast state =====
+  const [thanked, setThanked] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
+
+  useEffect(() => {
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let unmountTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const checkPendingOrder = () => {
+      // Only show the toast when the website is active again.
+      if (document.visibilityState !== "visible") return;
+
+      const storedValue = window.localStorage.getItem("crochet-thanked");
+      if (!storedValue) return;
+
+      const pendingAt = Number(storedValue);
+      if (!Number.isFinite(pendingAt) || pendingAt <= 0) {
+        window.localStorage.removeItem("crochet-thanked");
+        return;
+      }
+
+      // Avoid showing the toast immediately on the same click.
+      if (Date.now() - pendingAt < 1500) return;
+
+      // Remove the flag first so the toast is shown only once.
+      window.localStorage.removeItem("crochet-thanked");
+
+      setThanked(true);
+      setToastVisible(true);
+
+      if (hideTimer) clearTimeout(hideTimer);
+      if (unmountTimer) clearTimeout(unmountTimer);
+
+      hideTimer = setTimeout(() => {
+        setToastVisible(false);
+      }, 5000);
+
+      unmountTimer = setTimeout(() => {
+        setThanked(false);
+      }, 5600);
+    };
+
+    // Check on mount as well. This handles mobile browsers that restore
+    // the page after React has already missed the initial pageshow event.
+    checkPendingOrder();
+
+    // Some mobile browsers do not reliably fire focus/pageshow in every
+    // app-switching situation, so check periodically while the page is active.
+    const pollTimer = window.setInterval(checkPendingOrder, 1000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        checkPendingOrder();
+      }
+    };
+
+    window.addEventListener("focus", checkPendingOrder);
+    window.addEventListener("pageshow", checkPendingOrder);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.clearInterval(pollTimer);
+      window.removeEventListener("focus", checkPendingOrder);
+      window.removeEventListener("pageshow", checkPendingOrder);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+
+      if (hideTimer) clearTimeout(hideTimer);
+      if (unmountTimer) clearTimeout(unmountTimer);
+    };
+  }, []);
+
+  const dismissToast = useCallback(() => {
+    setToastVisible(false);
+    setTimeout(() => setThanked(false), 600);
+  }, []);
+
+  // Escape key closes the toast
+  useEffect(() => {
+    if (!thanked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") dismissToast();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [thanked, dismissToast]);
+
+  // ===== Load product + related =====
   useEffect(() => {
     if (!id) return;
 
@@ -69,7 +154,10 @@ export default function ProductDetails() {
             const related = await getRelatedProducts(found.category, found.id);
             if (active) setRelatedProducts(related);
           } catch (relatedError) {
-            console.error("[productDetails] related products failed:", relatedError);
+            console.error(
+              "[productDetails] related products failed:",
+              relatedError,
+            );
             if (active) setRelatedProducts([]);
           }
         } else {
@@ -106,7 +194,6 @@ export default function ProductDetails() {
       .filter((p): p is string => Boolean(p))
       .filter((p) => isValidImagePath(p));
 
-    // Deduplicate while preserving order
     return [...new Set(candidates)];
   }, [product?.src, product?.sec]);
 
@@ -138,25 +225,19 @@ export default function ProductDetails() {
     [images.length],
   );
 
-  const handleMainImageError = useCallback(
-    (index: number) => {
-      setImageErrors((prev) => new Set(prev).add(index));
-    },
-    [],
-  );
+  const handleMainImageError = useCallback((index: number) => {
+    setImageErrors((prev) => new Set(prev).add(index));
+  }, []);
 
-  const handleThumbnailError = useCallback(
-    (index: number) => {
-      setImageErrors((prev) => new Set(prev).add(index));
-    },
-    [],
-  );
+  const handleThumbnailError = useCallback((index: number) => {
+    setImageErrors((prev) => new Set(prev).add(index));
+  }, []);
 
   const soldOut = product?.available === false;
 
   const currentImageValid = images.length > 0 && !imageErrors.has(activeIndex);
 
-  // Early returns for loading/error states
+  // ===== Early returns =====
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAF7F2]">
@@ -213,7 +294,7 @@ export default function ProductDetails() {
     );
   }
 
-  // WhatsApp order link
+  // ===== WhatsApp order link =====
   const primaryImageUrl = getImagePath(product.src);
   const fullImageUrl = primaryImageUrl.startsWith("http")
     ? primaryImageUrl
@@ -258,6 +339,72 @@ Please let me know if this product is available. Thank you! 😊`;
             </span>
             Back
           </button>
+
+          {thanked && (
+            <div
+              role="status"
+              aria-live="polite"
+              className={`fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] sm:max-w-sm
+                transition-all duration-500 ease-out
+                ${
+                  toastVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-6 opacity-0 pointer-events-none"
+                }`}
+            >
+              <div
+                className="flex items-start gap-3 rounded-2xl border border-green-200 bg-white
+                  px-4 py-3.5 shadow-[0_12px_40px_rgba(43,29,26,0.18)]
+                  sm:px-5 sm:py-4"
+              >
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center
+                    rounded-full bg-green-100 text-lg"
+                >
+                  🧶
+                </span>
+
+                <div className="flex-1 pt-0.5">
+                  <p className="font-quicksand text-sm font-bold text-[#2B1D1A]">
+                    Thanks for your order!
+                  </p>
+                  <p className="font-quicksand text-xs text-[#6E5C50] mt-0.5">
+Please complete your order in WhatsApp. We'll get back to you soon.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={dismissToast}
+                  aria-label="Dismiss"
+                  className="shrink-0 rounded-full p-1 text-[#8A7A70]
+                    hover:bg-[#FAF7F2] hover:text-[#2B1D1A]
+                    transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  >
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Auto-dismiss progress bar */}
+              <div className="mt-1 h-0.5 w-full overflow-hidden rounded-full bg-green-100">
+                <div
+                  className="h-full bg-green-400"
+                  style={{
+                    animation: "toast-progress 5s linear forwards",
+                  }}
+                />
+              </div>
+            </div>
+          )}
 
           <div
             className="grid grid-cols-1 lg:grid-cols-2
@@ -487,7 +634,7 @@ Please let me know if this product is available. Thank you! 😊`;
                   className="font-quicksand
                     text-[#2B1D1A]/70
                     leading-6 sm:leading-7
-                    text-sm sm:text-[15px]"
+                    text-sm sm:text-[15px]}"
                 >
                   {product.description}
                 </p>
@@ -547,11 +694,17 @@ Please let me know if this product is available. Thank you! 😊`;
                   Currently Unavailable
                 </button>
               ) : (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group
+               <a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  onClick={() => {
+    window.localStorage.setItem(
+      "crochet-thanked",
+      Date.now().toString(),
+    );
+  }}
+  className="group
                     mt-5 sm:mt-7
                     w-full
                     px-6 sm:px-8
