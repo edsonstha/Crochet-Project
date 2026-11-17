@@ -244,7 +244,6 @@ export function Admin() {
     try {
       await renameCategory(category, name, products);
       await loadProducts();
-      setCategories(await getCategories());
       setNotice({ type: "success", text: `"${category.name}" renamed successfully.` });
     } catch (err) {
       console.error("[admin] category rename failed:", err);
@@ -260,7 +259,6 @@ export function Admin() {
     try {
       await deleteCategory(category, products, replacementName);
       await loadProducts();
-      setCategories(await getCategories());
       setNotice({ type: "success", text: `"${category.name}" deleted.` });
     } catch (err) {
       console.error("[admin] category delete failed:", err);

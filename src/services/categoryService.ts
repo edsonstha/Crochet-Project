@@ -119,9 +119,17 @@ export async function getCategories(): Promise<Category[]> {
 export async function ensureCategories(names: string[]): Promise<Category[]> {
   const existing = await getCategories();
   const known = new Set(existing.map((category) => category.normalizedName));
+
+  // The default categories are seeded once, when the collection is empty, so a
+  // fresh store starts with a usable catalogue. After that we only create
+  // categories that products actually reference. Re-adding the defaults on
+  // every refresh is what made deleted categories keep coming back.
+  const seedNames =
+    existing.length === 0 ? [...DEFAULT_CATEGORY_NAMES, ...names] : names;
+
   const missing = Array.from(
     new Map(
-      [...DEFAULT_CATEGORY_NAMES, ...names]
+      seedNames
         .map((name) => name.trim().replace(/\s+/g, " "))
         .filter(Boolean)
         .map((name) => [normalizeName(name), name]),

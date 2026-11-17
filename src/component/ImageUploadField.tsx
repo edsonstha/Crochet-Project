@@ -95,7 +95,11 @@ export function ImageUploadField({
     setUploading(true);
 
     try {
-      const { url, path } = await uploadProductImage(file, productId, setProgress);
+      const { url, path } = await uploadProductImage(
+        file,
+        productId,
+        setProgress,
+      );
       onChange({ url, path, pending: true });
     } catch (uploadError) {
       console.error("[ImageUploadField] upload failed:", uploadError);
@@ -150,7 +154,7 @@ export function ImageUploadField({
             <img
               src={displayedImage}
               alt={`${label} preview`}
-              className="h-32 w-full max-w-[220px] rounded-lg border border-[#E6DED2] bg-white object-cover"
+              className="h-25 w-50 max-w-[120px] rounded-lg border border-[#E6DED2] bg-white object-cover"
             />
 
             <div className="flex flex-col items-start gap-2">
@@ -213,7 +217,8 @@ export function ImageUploadField({
       </div>
 
       <p className="mt-1 text-xs text-[#8A7A70]">
-        {hint ?? `JPG, PNG, WEBP, GIF or AVIF up to ${MAX_IMAGE_SIZE_MB} MB. The file is uploaded to Cloudinary.`}
+        {hint ??
+          `JPG, PNG, WEBP, GIF or AVIF up to ${MAX_IMAGE_SIZE_MB} MB. The file is uploaded to Cloudinary.`}
       </p>
 
       {error && (
