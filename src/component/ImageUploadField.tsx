@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 
+import { ImageCropper } from "./ImageCropper";
 import {
   ACCEPTED_IMAGE_EXTENSIONS,
   ACCEPTED_IMAGE_LABEL,
@@ -41,6 +42,7 @@ export function ImageUploadField({
   const previewRef = useRef<string | null>(null);
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [cropSource, setCropSource] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -63,15 +65,41 @@ export function ImageUploadField({
     if (inputRef.current) inputRef.current.value = "";
   }
 
-  function clearSlot() {
+  function closeCropper() {
+    setCropSource(null);
     revokePreview();
     setPreviewUrl(null);
     setProgress(0);
+  }
+
+  function handleCropCancel() {
+    closeCropper();
     setError("");
+  }
+
+  async function handleCropSave(file: File) {
+    setUploading(true);
+    setProgress(0);
+    setError("");
+
+    try {
+      const { url, path } = await uploadProductImage(file, productId, setProgress);
+      onChange({ url, path, pending: true });
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function handleCropSaved() {
+    closeCropper();
+  }
+
+  function clearSlot() {
+    closeCropper();
     onChange(EMPTY);
   }
 
-  async function handleFileSelected(event: ChangeEvent<HTMLInputElement>) {
+  function handleFileSelected(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
 
     if (!file) return;
@@ -92,39 +120,21 @@ export function ImageUploadField({
     previewRef.current = objectUrl;
     setPreviewUrl(objectUrl);
     setProgress(0);
-    setUploading(true);
 
-    try {
-      const { url, path } = await uploadProductImage(
-        file,
-        productId,
-        setProgress,
-      );
-      onChange({ url, path, pending: true });
-    } catch (uploadError) {
-      console.error("[ImageUploadField] upload failed:", uploadError);
-      setError(
-        uploadError instanceof Error
-          ? uploadError.message
-          : "Image upload failed. Please try again.",
-      );
-      revokePreview();
-      setPreviewUrl(null);
-    } finally {
-      setUploading(false);
-      resetInput();
-    }
+    // Keep the original image untouched until the admin confirms the crop.
+    setCropSource(objectUrl);
+    resetInput();
   }
 
   async function handleRemove() {
-    if (disabled || uploading) return;
+    if (disabled || uploading || cropSource) return;
 
     clearSlot();
   }
 
   const displayedImage = previewUrl ?? value.url ?? "";
   const hasImage = Boolean(displayedImage);
-  const isBusy = uploading || disabled;
+  const isBusy = uploading || disabled || Boolean(cropSource);
 
   return (
     <div className="block sm:col-span-2">
@@ -161,8 +171,8 @@ export function ImageUploadField({
               <p className="font-quicksand text-xs text-[#6E5C50]">
                 {uploading
                   ? `Uploading... ${progress}%`
-                  : previewUrl
-                    ? "New image selected"
+                  : cropSource
+                    ? "Adjust the crop to continue"
                     : "Current product image"}
               </p>
 
@@ -218,13 +228,25 @@ export function ImageUploadField({
 
       <p className="mt-1 text-xs text-[#8A7A70]">
         {hint ??
-          `JPG, PNG, WEBP, GIF or AVIF up to ${MAX_IMAGE_SIZE_MB} MB. The file is uploaded to Cloudinary.`}
+          `JPG, PNG, WEBP, GIF or AVIF up to ${MAX_IMAGE_SIZE_MB} MB. You will crop the image to 4:3 before it is uploaded to Cloudinary.`}
       </p>
 
       {error && (
         <p className="mt-1 text-xs font-semibold text-red-600" role="alert">
           {error} ({ACCEPTED_IMAGE_LABEL}, max {MAX_IMAGE_SIZE_MB} MB)
         </p>
+      )}
+
+      {cropSource && (
+        <ImageCropper
+          open
+          imageSrc={cropSource}
+          label={label}
+          progress={progress}
+          onCancel={handleCropCancel}
+          onSave={handleCropSave}
+          onSaved={handleCropSaved}
+        />
       )}
     </div>
   );
